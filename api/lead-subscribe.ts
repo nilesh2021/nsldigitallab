@@ -96,6 +96,44 @@ export async function POST(request: Request): Promise<Response> {
     utmContent: input.utmContent,
   };
 
+  const brevoPromise = addContactToBrevoList({
+    email: input.email,
+    name: input.name,
+    roleTag: input.role_tag,
+    leadType: input.lead_type,
+    sourcePage: input.source_page,
+  }).catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : "Brevo contact sync failed";
+    console.error("[lead-subscribe] Brevo sync error", error);
+    return { ok: false as const, error: message };
+  });
+
+  const scriptPromise = logLeadToAppsScript(scriptUrl, payload);
+
+  const [brevoResult, scriptResult] = await Promise.all([brevoPromise, scriptPromise]);
+
+  if (brevoResult.ok) {
+    return leadJson(200, { status: "confirmed", id: brevoResult.id || "brevo" });
+  }
+
+  if (scriptResult.status === "confirmed" || scriptResult.status === "unconfirmed") {
+    return leadJson(httpStatusForLead(scriptResult), scriptResult);
+  }
+
+  if (brevoResult.skipped) {
+    return leadJson(httpStatusForLead(scriptResult), scriptResult);
+  }
+
+  return leadJson(502, {
+    status: "failed",
+    error: "We could not save this subscription. Please try again in a few minutes.",
+  });
+}
+
+async function logLeadToAppsScript(
+  scriptUrl: string,
+  payload: Record<string, unknown>,
+): Promise<LeadResult> {
   try {
     const res = await fetch(scriptUrl, {
       method: "POST",
@@ -111,30 +149,18 @@ export async function POST(request: Request): Promise<Response> {
       result = { status: "unconfirmed" };
     }
 
-    if (result.status === "confirmed" || result.status === "unconfirmed") {
-      try {
-        await addContactToBrevoList({
-          email: input.email,
-          name: input.name,
-          roleTag: input.role_tag,
-          leadType: input.lead_type,
-          sourcePage: input.source_page,
-        });
-      } catch (e) {
-        console.error("[lead-subscribe] Brevo sync error", e);
-      }
+    if (result.status === "rejected" || result.status === "failed") {
+      console.warn(
+        "[lead-subscribe] Apps Script secondary log failed",
+        result.status,
+        "error" in result ? result.error : "",
+        scriptText.slice(0, 240),
+      );
     }
 
-    if (result.status === "failed" && !result.error) {
-      console.error("[lead-subscribe] Apps Script HTTP", res.status, scriptText.slice(0, 240));
-    }
-
-    return leadJson(httpStatusForLead(result), result);
+    return result;
   } catch (error) {
-    console.error("[lead-subscribe] Apps Script fetch failed", error);
-    return leadJson(502, {
-      status: "failed",
-      error: "We could not reach the subscription server. Please try again in a few minutes.",
-    });
+    console.warn("[lead-subscribe] Apps Script fetch failed", error);
+    return { status: "failed" };
   }
 }
