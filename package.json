@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "node --test tests/careerApplication.test.mjs",
     "sitemap": "node src/scripts/generate-sitemap.cjs",
-    "robots": "node src/scripts/generate-robots.cjs"
+    "robots": "node src/scripts/generate-robots.cjs",
+    "smoke:sitemap": "node src/scripts/smoke-sitemap-urls.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
