@@ -13,6 +13,7 @@ import ArticleHero from "./ArticleHero";
 import CTASection from "./CTASection";
 import FAQSection from "./FAQSection";
 import RelatedResources from "./RelatedResources";
+import JobAlertsBar from "../../../../components/JobAlertsBar";
 
 type Props = {
   meta: CareerArticleMeta;
@@ -80,6 +81,13 @@ export default function CareerArticleLayout({ meta, content }: Props) {
               </div>
             ) : null}
             <RelatedResources relatedSlugs={meta.relatedSlugs} />
+            <div className="mt-14">
+              <JobAlertsBar
+                defaultTrack="Content Writing"
+                source={`resources/career/${meta.slug}`}
+                variant="card"
+              />
+            </div>
           </div>
         </article>
 

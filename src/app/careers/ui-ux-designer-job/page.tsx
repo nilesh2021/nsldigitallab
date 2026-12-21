@@ -12,6 +12,7 @@ import RelatedRoles from "../components/RelatedRoles";
 import ClosedJobNotice from "../components/ClosedJobNotice";
 import { submitCareerApplication } from "../../../services/career";
 import CareerMarketingOptIn from "../components/CareerMarketingOptIn";
+import CareerJobAlertsStrip from "../components/CareerJobAlertsStrip";
 import { finishCareerApplication } from "../utils/afterCareerApplySuccess";
 import {
   applicationErrorMessage,
@@ -171,6 +172,7 @@ export default function UiuxDesignerJob() {
           </div>
         </div>
       </section>
+      <CareerJobAlertsStrip slug="ui-ux-designer-job" />
       {/* CONTENT */}
       <main className="bg-slate-50 py-20">
         <div className="max-w-6xl mx-auto px-6">

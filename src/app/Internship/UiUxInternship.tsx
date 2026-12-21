@@ -10,6 +10,7 @@ import {
 
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import JobAlertsBar from "../../components/JobAlertsBar";
 import CareerForm from "../components/CareerForm";
 import FAQSchema from "../../seo/schemas/FAQSchema";
 
@@ -183,6 +184,7 @@ export default function UiUxInternship() {
           </div>
         </section>
 
+        <JobAlertsBar defaultTrack="UI/UX Design" source="ui-ux-internship" />
         <Footer />
       </main>
     </>

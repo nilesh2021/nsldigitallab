@@ -19,6 +19,7 @@ import {
 } from "../utils/applyValidation";
 import CareerApplyFormError from "../components/CareerApplyFormError";
 import CareerMarketingOptIn from "../components/CareerMarketingOptIn";
+import CareerJobAlertsStrip from "../components/CareerJobAlertsStrip";
 import { finishCareerApplication } from "../utils/afterCareerApplySuccess";
 
 export default function SeoExecutiveJob() {
@@ -175,6 +176,7 @@ const handleSubmit = async (e: React.FormEvent) => {
     </div>
   </div>
 </section>
+            <CareerJobAlertsStrip slug="seo-executive-job" />
             {/* CONTENT */}
             <main className="bg-slate-50 py-20">
                 <div className="max-w-6xl mx-auto px-6">

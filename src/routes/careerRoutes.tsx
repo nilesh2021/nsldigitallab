@@ -9,6 +9,11 @@ import ContentWriterJob from "../app/careers/content-writer-job/page";
 import SeoExecutiveJob from "../app/careers/seo-executive-job/page";
 import UiuxDesignerJob from "../app/careers/ui-ux-designer-job/page";
 import VideoCreatorFreelancerJob from "../app/careers/video-creator-freelancer-job/page";
+import ReelsShortsVideoEditorJob from "../app/careers/reels-shorts-video-editor-job/page";
+import YoutubeThumbnailDesignerJob from "../app/careers/youtube-thumbnail-designer-job/page";
+import CanvaSocialMediaDesignerJob from "../app/careers/canva-social-media-designer-job/page";
+import JuniorReactDeveloperJob from "../app/careers/junior-react-developer-job/page";
+import AiContentAssistantJob from "../app/careers/ai-content-assistant-job/page";
 
 const careerRoutes = (
   <>
@@ -51,6 +56,12 @@ const careerRoutes = (
       path="/careers/ui-ux-designer-job"
       element={<UiuxDesignerJob />}
     />
+
+    <Route path="/careers/reels-shorts-video-editor-job" element={<ReelsShortsVideoEditorJob />} />
+    <Route path="/careers/youtube-thumbnail-designer-job" element={<YoutubeThumbnailDesignerJob />} />
+    <Route path="/careers/canva-social-media-designer-job" element={<CanvaSocialMediaDesignerJob />} />
+    <Route path="/careers/junior-react-developer-job" element={<JuniorReactDeveloperJob />} />
+    <Route path="/careers/ai-content-assistant-job" element={<AiContentAssistantJob />} />
 
     <Route
       path="/careers/ui-ux-designer-remote-job"

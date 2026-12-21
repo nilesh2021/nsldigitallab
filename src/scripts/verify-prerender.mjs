@@ -10,13 +10,18 @@ const PRERENDER_ROUTES = getPublicRoutes();
 
 /** All open `/careers/*` job detail slugs must emit exactly one JobPosting in prerender HTML. */
 const JOB_POSTING_SLUGS = new Set([
+  "ai-content-assistant-job",
+  "canva-social-media-designer-job",
   "content-writer-job",
   "data-entry-jobs-remote",
   "data-entry-remote-job",
   "digital-marketing-executive-job",
+  "junior-react-developer-job",
+  "reels-shorts-video-editor-job",
   "seo-executive-job",
   "ui-ux-designer-job",
   "video-creator-freelancer-job",
+  "youtube-thumbnail-designer-job",
 ]);
 
 function expectedJobPostingCount(route) {

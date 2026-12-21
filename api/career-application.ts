@@ -37,16 +37,19 @@ export interface CareerApplicationInput {
   marketingRole: string;
 }
 
-export type ApplicationResult =
-  | { status: "confirmed"; id: string }
-  | { status: "unconfirmed" }
-  | { status: "rejected"; error: string }
-  | { status: "failed"; error?: string };
+import {
+  httpStatusForLead,
+  interpretScriptResponse,
+  leadJson,
+  type LeadResult,
+} from "./scriptResponse.ts";
+
+export type ApplicationResult = LeadResult;
 
 const SCRIPT_ACCESS_DENIED =
   "Applications are temporarily unavailable. Please email hello@nsldigitallab.com with the role name and your resume link.";
 
-function looksLikeScriptAccessDenied(status: number, text: string): boolean {
+function looksLikeAccessDenied(text: string, status: number): boolean {
   return status === 403 || /Access denied|You need access/i.test(text);
 }
 
@@ -86,69 +89,25 @@ export function validateApplication(body: unknown): CareerApplicationInput | str
   return input;
 }
 
-/** Only an explicit `{ ok: true, id }` from the Apps Script counts as accepted. */
-export function interpretScriptResponse(status: number, text: string): ApplicationResult {
-  if (looksLikeScriptAccessDenied(status, text)) {
-    return { status: "failed", error: SCRIPT_ACCESS_DENIED };
-  }
-  if (status < 200 || status >= 300) return { status: "failed" };
-  try {
-    const data = JSON.parse(text) as {
-      ok?: unknown;
-      id?: unknown;
-      success?: unknown;
-      error?: unknown;
-    };
-    if (data.ok === true && typeof data.id === "string" && data.id) {
-      return { status: "confirmed", id: data.id };
-    }
-    const scriptError =
-      typeof data.error === "string" && data.error.trim()
-        ? data.error.trim()
-        : "Application was not accepted.";
-    if (data.ok === false) return { status: "rejected", error: scriptError };
-    if (data.success === false) return { status: "rejected", error: scriptError };
-  } catch {
-    // Non-JSON replies (e.g. the legacy HTML response) cannot confirm acceptance.
-  }
-  return { status: "unconfirmed" };
-}
-
-const json = (status: number, body: ApplicationResult) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-  });
-
-function httpStatusFor(result: ApplicationResult): number {
-  switch (result.status) {
-    case "confirmed":
-      return 200;
-    case "unconfirmed":
-      return 202;
-    case "rejected":
-      return 400;
-    case "failed":
-      return 502;
-  }
-}
+export { interpretScriptResponse };
 
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return json(400, { status: "rejected", error: "Invalid JSON." });
+    return leadJson(400, { status: "rejected", error: "Invalid JSON." });
   }
 
   const input = validateApplication(body);
-  if (typeof input === "string") return json(400, { status: "rejected", error: input });
+  if (typeof input === "string") return leadJson(400, { status: "rejected", error: input });
 
   // Honeypot: pretend success to bots without forwarding.
-  if (input.website) return json(202, { status: "unconfirmed" });
+  if (input.website) return leadJson(202, { status: "unconfirmed" });
 
   const { website: _ignored, ...payload } = input;
   const scriptUrl = process.env.APPS_SCRIPT_CAREER_URL || DEFAULT_SCRIPT_URL;
+  const created_at = new Date().toISOString();
 
   try {
     const res = await fetch(scriptUrl, {
@@ -158,21 +117,48 @@ export async function POST(request: Request): Promise<Response> {
       body: JSON.stringify({
         type: "career",
         ...payload,
-        source: "Career Page",
-        createdAt: new Date().toISOString(),
+        role_tag: payload.marketingRole || marketingRoleFromSlug(payload.jobSlug),
+        source_page: payload.landingPage,
+        marketing_opt_in: payload.marketingOptIn,
+        created_at,
+        source: payload.landingPage || "Career Page",
+        createdAt: created_at,
       }),
     });
     const scriptText = await res.text();
     const result = interpretScriptResponse(res.status, scriptText);
-    if (result.status === "failed" && !result.error) {
-      console.error("[career-application] Apps Script HTTP", res.status, scriptText.slice(0, 240));
+    if (result.status === "failed") {
+      if (!result.error) {
+        console.error("[career-application] Apps Script HTTP", res.status, scriptText.slice(0, 240));
+      }
+      if (looksLikeAccessDenied(scriptText, res.status)) {
+        return leadJson(502, { status: "failed", error: SCRIPT_ACCESS_DENIED });
+      }
     }
-    return json(httpStatusFor(result), result);
+    return leadJson(httpStatusForLead(result), result);
   } catch (error) {
     console.error("[career-application] Apps Script fetch failed", error);
-    return json(502, {
+    return leadJson(502, {
       status: "failed",
       error: "We could not reach the application server. Please try again in a few minutes.",
     });
   }
+}
+
+function marketingRoleFromSlug(slug: string): string {
+  const map: Record<string, string> = {
+    "video-creator-freelancer-job": "Video / Creative",
+    "reels-shorts-video-editor-job": "Video / Creative",
+    "youtube-thumbnail-designer-job": "Video / Creative",
+    "canva-social-media-designer-job": "Design / Social",
+    "junior-react-developer-job": "React / Frontend",
+    "ai-content-assistant-job": "AI / Content",
+    "ui-ux-designer-job": "UI/UX Design",
+    "data-entry-remote-job": "Data Entry",
+    "data-entry-jobs-remote": "Data Entry",
+    "digital-marketing-executive-job": "Digital Marketing",
+    "seo-executive-job": "SEO",
+    "content-writer-job": "Content Writing",
+  };
+  return map[slug] ?? "General";
 }

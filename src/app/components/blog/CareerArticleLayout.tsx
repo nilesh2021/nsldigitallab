@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle, Layers3 } from "lucide-react";
 import Navigation from "../Navigation";
 import Footer from "../Footer";
 import RelatedArticles from "./RelatedArticles";
+import JobAlertsBar from "../../../components/JobAlertsBar";
 import SEO from "../../../seo/SEO";
 import ArticleSchema from "../../../seo/schemas/ArticleSchema";
 import { SITE } from "../../../seo/schemas/constants";
@@ -195,6 +196,10 @@ export default function CareerArticleLayout({
             </aside>
           </div>
         </section>
+
+        <div className="container mx-auto px-6 pb-12">
+          <JobAlertsBar defaultTrack="Data Entry" source={`blog/career/${slug}`} variant="card" />
+        </div>
       </main>
 
       <Footer />

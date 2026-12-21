@@ -66,3 +66,43 @@ export function trackJobApplication(
   });
   return true;
 }
+
+const ALERTS_SENT_KEY = "nsl_sent_job_alert_ids";
+
+function alreadySentAlert(id: string): boolean {
+  if (sentIds.has(id)) return true;
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(ALERTS_SENT_KEY) ?? "[]") as string[];
+    return stored.includes(id);
+  } catch {
+    return false;
+  }
+}
+
+function markAlertSent(id: string): void {
+  sentIds.add(id);
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(ALERTS_SENT_KEY) ?? "[]") as string[];
+    sessionStorage.setItem(ALERTS_SENT_KEY, JSON.stringify([...stored, id].slice(-50)));
+  } catch {
+    // ignore
+  }
+}
+
+/** Confirmed job-alerts signups only; mirrors job application generate_lead rules. */
+export function trackJobAlertsLead(
+  result: { status: string; id?: string },
+  interest: string,
+  sourcePage: string,
+): boolean {
+  if (result.status !== "confirmed" || !result.id) return false;
+  if (alreadySentAlert(result.id)) return false;
+  markAlertSent(result.id);
+  trackEvent("generate_lead", {
+    lead_type: "job_alerts",
+    interest,
+    source_page: sourcePage,
+    ...careerAttributionEventParams(),
+  });
+  return true;
+}

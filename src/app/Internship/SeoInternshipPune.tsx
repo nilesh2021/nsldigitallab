@@ -1,5 +1,6 @@
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import JobAlertsBar from '../../components/JobAlertsBar';
 import { Helmet } from 'react-helmet-async';
 import {
   ArrowRight,
@@ -945,6 +946,7 @@ export default function SeoInternshipPune() {
           </div>
 
         </section>
+        <JobAlertsBar defaultTrack="SEO" source="seo-internship-pune" />
         <Footer />
       </main></>
   );

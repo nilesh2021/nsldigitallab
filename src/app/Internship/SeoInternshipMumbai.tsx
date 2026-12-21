@@ -1,5 +1,6 @@
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import JobAlertsBar from '../../components/JobAlertsBar';
 import { Helmet } from 'react-helmet-async';
 
 import {
@@ -946,6 +947,7 @@ export default function SeoInternshipMumbai() {
                     </div>
 
                 </section>
+                <JobAlertsBar defaultTrack="SEO" source="seo-internship-mumbai" />
                 <Footer />
             </main></>
     );

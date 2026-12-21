@@ -19,14 +19,19 @@ import CareerForm from "../components/CareerForm";
 import { PAGE_SEO } from "../../seo/pages";
 import SEO from "../../seo/SEO";
 import { CAREER_JOBS, JOB_URL } from "./data/jobs";
-import CareerJobAlertsBar from "./components/CareerJobAlertsBar";
+import JobAlertsBar from "../../components/JobAlertsBar";
 
 const LISTING_ORDER = [
+  "video-creator-freelancer-job",
+  "reels-shorts-video-editor-job",
+  "youtube-thumbnail-designer-job",
+  "canva-social-media-designer-job",
+  "junior-react-developer-job",
+  "ai-content-assistant-job",
   "ui-ux-designer-job",
   "data-entry-remote-job",
   "data-entry-jobs-remote",
   "digital-marketing-executive-job",
-  "video-creator-freelancer-job",
   "seo-executive-job",
   "content-writer-job",
 ];
@@ -139,7 +144,7 @@ export default function CareersPage() {
     <>
       <SEO {...PAGE_SEO.careers} />
       <Navigation />
-      <CareerJobAlertsBar />
+      <JobAlertsBar defaultTrack="Digital Marketing" source="careers" />
 
       <main className="min-h-screen bg-white text-[#0f172a]">
         <section className="relative overflow-hidden bg-[#060b14] pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pt-36">

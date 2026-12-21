@@ -201,6 +201,61 @@ dataEntryRemoteJob: {
     type: "website",
   },
 
+  reelsShortsVideoEditorJob: {
+    title: "Reels & YouTube Shorts Editor Jobs | Remote Freelance | NSL Digital Lab",
+    description:
+      "Apply for remote Reels and YouTube Shorts editing freelance work. Cut vertical short-form videos for agency and channel growth. Share samples and per-short rates.",
+    keywords:
+      "reels editor jobs remote, youtube shorts editor freelance, short form video editor India, instagram reels editor remote",
+    canonical: "/careers/reels-shorts-video-editor-job",
+    image: "/images/og/careers.jpg",
+    type: "website",
+  },
+
+  youtubeThumbnailDesignerJob: {
+    title: "YouTube Thumbnail Designer Jobs | Remote Freelance | NSL Digital Lab",
+    description:
+      "Freelance remote YouTube thumbnail and graphic design role. Design click-worthy thumbnails for NSL Digital Lab channels and clients.",
+    keywords:
+      "youtube thumbnail designer jobs, freelance thumbnail designer remote, graphic designer youtube India",
+    canonical: "/careers/youtube-thumbnail-designer-job",
+    image: "/images/og/careers.jpg",
+    type: "website",
+  },
+
+  canvaSocialMediaDesignerJob: {
+    title: "Canva & Social Media Designer Jobs | Remote | NSL Digital Lab",
+    description:
+      "Remote Canva and social media designer — carousels, stories, and campaign graphics for digital marketing.",
+    keywords:
+      "canva designer jobs remote, social media designer freelance India, remote graphic design jobs",
+    canonical: "/careers/canva-social-media-designer-job",
+    image: "/images/og/careers.jpg",
+    type: "website",
+  },
+
+  juniorReactDeveloperJob: {
+    title: "Junior React Developer Jobs | Remote Frontend | NSL Digital Lab",
+    description:
+      "Junior React and frontend developer remote part-time role. Build marketing sites and UI components with mentorship.",
+    keywords:
+      "junior react developer jobs remote, frontend developer fresher remote India, react jobs work from home",
+    canonical: "/careers/junior-react-developer-job",
+    image: "/images/og/careers.jpg",
+    type: "website",
+  },
+
+  aiContentAssistantJob: {
+    title: "AI Content Assistant Jobs | Remote Writing | NSL Digital Lab",
+    description:
+      "Remote AI content and prompt assistant — edit blogs, prompts, and marketing copy with human quality control.",
+    keywords:
+      "ai content writer jobs remote, chatgpt content jobs India, remote content assistant",
+    canonical: "/careers/ai-content-assistant-job",
+    image: "/images/og/careers.jpg",
+    type: "website",
+  },
+
   seoExecutiveJob: {
     title:
       "SEO Executive Job 2026 | Work From Home SEO Executive Jobs | NSL Digital Lab",

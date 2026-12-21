@@ -50,22 +50,31 @@ function doPost(e) {
       "1XeT3EHMjMiouUiY6-OFnuBkdMP3RF9OaNfhERpYB7Sg",
     );
 
-    if (data.type === "newsletter" || data.type === "resource_download") {
+    if (
+      data.type === "job_alerts" ||
+      data.type === "newsletter" ||
+      data.type === "resource_download"
+    ) {
       const sheet = spreadsheet.getSheetByName("Newsletter");
       if (!sheet) {
         throw new Error('Sheet tab "Newsletter" was not found.');
       }
 
+      var leadId = Utilities.getUuid();
+
       sheet.appendRow([
-        data.type,
+        data.lead_type || data.type,
         data.email,
-        data.interest || data.resourceTitle || "",
-        data.source || data.pageUrl || "",
+        data.role_tag || data.interest || data.resourceTitle || "",
+        data.source_page || data.source || data.pageUrl || "",
+        data.name || "",
+        data.marketing_opt_in ? "yes" : "no",
+        data.created_at || "",
         new Date(),
       ]);
 
       return ContentService.createTextOutput(
-        JSON.stringify({ success: true }),
+        JSON.stringify({ ok: true, id: leadId }),
       ).setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -108,13 +117,13 @@ function doPost(e) {
         data.jobSlug || "",
         data.message,
         data.source,
-        data.createdAt || "",
-        data.marketingOptIn ? "yes" : "no",
+        data.createdAt || data.created_at || "",
+        data.marketingOptIn || data.marketing_opt_in ? "yes" : "no",
         data.utmSource || "",
         data.utmMedium || "",
         data.utmCampaign || "",
-        data.landingPage || "",
-        data.marketingRole || "",
+        data.landingPage || data.source_page || "",
+        data.marketingRole || data.role_tag || "",
         new Date(),
       ]);
 

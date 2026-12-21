@@ -12,6 +12,7 @@ const JOB = CAREER_JOBS["digital-marketing-executive-job"];
 import RelatedRoles from "../components/RelatedRoles";
 import ClosedJobNotice from "../components/ClosedJobNotice";
 import CareerMarketingOptIn from "../components/CareerMarketingOptIn";
+import CareerJobAlertsStrip from "../components/CareerJobAlertsStrip";
 import { finishCareerApplication } from "../utils/afterCareerApplySuccess";
 import FAQSchema from "../../../seo/schemas/FAQSchema";
 import { submitCareerApplication } from "../../../services/career";
@@ -171,6 +172,8 @@ export default function DigitalMarketingExecutiveJob() {
           </div>
         </div>
       </section>
+
+      <CareerJobAlertsStrip slug="digital-marketing-executive-job" />
 
       <main className="bg-slate-50 py-20">
         <div className="max-w-6xl mx-auto px-6">
