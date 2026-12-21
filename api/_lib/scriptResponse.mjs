@@ -1,29 +1,18 @@
-export type LeadResult =
-  | { status: "confirmed"; id: string }
-  | { status: "unconfirmed" }
-  | { status: "rejected"; error: string }
-  | { status: "failed"; error?: string };
-
 const SCRIPT_ACCESS_DENIED =
   "Service is temporarily unavailable. Please email hello@nsldigitallab.com.";
 
-function looksLikeScriptAccessDenied(status: number, text: string): boolean {
+function looksLikeScriptAccessDenied(status, text) {
   return status === 403 || /Access denied|You need access/i.test(text);
 }
 
 /** Only explicit `{ ok: true, id }` counts as confirmed (GA4 + client UX). */
-export function interpretScriptResponse(status: number, text: string): LeadResult {
+export function interpretScriptResponse(status, text) {
   if (looksLikeScriptAccessDenied(status, text)) {
     return { status: "failed", error: SCRIPT_ACCESS_DENIED };
   }
   if (status < 200 || status >= 300) return { status: "failed" };
   try {
-    const data = JSON.parse(text) as {
-      ok?: unknown;
-      id?: unknown;
-      success?: unknown;
-      error?: unknown;
-    };
+    const data = JSON.parse(text);
     if (data.ok === true && typeof data.id === "string" && data.id) {
       return { status: "confirmed", id: data.id };
     }
@@ -39,7 +28,7 @@ export function interpretScriptResponse(status: number, text: string): LeadResul
   return { status: "unconfirmed" };
 }
 
-export function httpStatusForLead(result: LeadResult): number {
+export function httpStatusForLead(result) {
   switch (result.status) {
     case "confirmed":
       return 200;
@@ -49,10 +38,12 @@ export function httpStatusForLead(result: LeadResult): number {
       return 400;
     case "failed":
       return 502;
+    default:
+      return 502;
   }
 }
 
-export const leadJson = (status: number, body: LeadResult) =>
+export const leadJson = (status, body) =>
   new Response(JSON.stringify(body), {
     status,
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },

@@ -1,19 +1,13 @@
 /** Optional Brevo list sync when BREVO_API_KEY + BREVO_LIST_ID are set. */
-export async function addContactToBrevoList(input: {
-  email: string;
-  name?: string;
-  roleTag?: string;
-  leadType?: string;
-  sourcePage?: string;
-}): Promise<void> {
+export async function addContactToBrevoList(input) {
   const apiKey = process.env.BREVO_API_KEY;
   const listIdRaw = process.env.BREVO_LIST_ID;
   if (!apiKey || !listIdRaw) return;
 
-  const listId = Number.parseInt(listIdRaw, 10);
+  const listId = Number(listIdRaw);
   if (!Number.isFinite(listId)) return;
 
-  const attributes: Record<string, string> = {};
+  const attributes = {};
   if (input.roleTag) attributes.ROLE_TAG = input.roleTag;
   if (input.leadType) attributes.LEAD_TYPE = input.leadType;
   if (input.sourcePage) attributes.SOURCE_PAGE = input.sourcePage;

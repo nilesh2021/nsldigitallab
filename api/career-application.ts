@@ -41,10 +41,13 @@ import {
   httpStatusForLead,
   interpretScriptResponse,
   leadJson,
-  type LeadResult,
-} from "./scriptResponse.ts";
+} from "./_lib/scriptResponse.mjs";
 
-export type ApplicationResult = LeadResult;
+export type ApplicationResult =
+  | { status: "confirmed"; id: string }
+  | { status: "unconfirmed" }
+  | { status: "rejected"; error: string }
+  | { status: "failed"; error?: string };
 
 const SCRIPT_ACCESS_DENIED =
   "Applications are temporarily unavailable. Please email hello@nsldigitallab.com with the role name and your resume link.";

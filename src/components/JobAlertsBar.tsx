@@ -24,12 +24,15 @@ type Props = {
   source?: string;
   /** `bar` = full-width strip; `card` = inset panel on article pages. */
   variant?: "bar" | "card";
+  /** Add top offset so the bar sits below the fixed site header. */
+  belowHeader?: boolean;
 };
 
 export default function JobAlertsBar({
   defaultTrack = "Video / Creative",
   source,
   variant = "bar",
+  belowHeader = false,
 }: Props) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -79,7 +82,9 @@ export default function JobAlertsBar({
   const shell =
     variant === "card"
       ? "rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-950/50 via-slate-950 to-violet-950/40 p-6"
-      : "border-b border-white/[0.06] bg-gradient-to-r from-cyan-950/40 via-slate-950 to-violet-950/30";
+      : belowHeader
+        ? "relative z-0 border-b border-white/[0.06] bg-gradient-to-r from-cyan-950/40 via-slate-950 to-violet-950/30 pt-20 sm:pt-28"
+        : "border-b border-white/[0.06] bg-gradient-to-r from-cyan-950/40 via-slate-950 to-violet-950/30";
 
   const inner =
     variant === "card" ? "" : "mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between";

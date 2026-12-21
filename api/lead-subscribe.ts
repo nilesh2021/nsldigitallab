@@ -1,5 +1,11 @@
-import { addContactToBrevoList } from "./brevo.ts";
-import { httpStatusForLead, interpretScriptResponse, leadJson, type LeadResult } from "./scriptResponse.ts";
+import { addContactToBrevoList } from "./_lib/brevo.mjs";
+import { httpStatusForLead, interpretScriptResponse, leadJson } from "./_lib/scriptResponse.mjs";
+
+type LeadResult =
+  | { status: "confirmed"; id: string }
+  | { status: "unconfirmed" }
+  | { status: "rejected"; error: string }
+  | { status: "failed"; error?: string };
 
 const DEFAULT_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbxRaUoQNewWCzj8MQHEUkQplWd8oAUBxrCfa-7Optv5jtcEO4U5N_zzPZncjx-LWYLB/exec";

@@ -144,10 +144,10 @@ export default function CareersPage() {
     <>
       <SEO {...PAGE_SEO.careers} />
       <Navigation />
-      <JobAlertsBar defaultTrack="Digital Marketing" source="careers" />
+      <JobAlertsBar defaultTrack="Digital Marketing" source="careers" belowHeader />
 
       <main className="min-h-screen bg-white text-[#0f172a]">
-        <section className="relative overflow-hidden bg-[#060b14] pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pt-36">
+        <section className="relative overflow-hidden bg-[#060b14] pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pt-16">
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.35]"
             style={{
