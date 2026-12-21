@@ -67,7 +67,7 @@ export default function HowToUseGithubCopilotInVscodePage() {
         />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/ai-tools/how-to-use-github-copilot-in-vscode"
+          href="https://nsldigitallab.com/blog/ai-tools/how-to-use-github-copilot-in-vscode"
         />
       </Helmet>
 

@@ -15,6 +15,7 @@ const MAX = {
   utmTerm: 100,
   utmContent: 100,
   landingPage: 500,
+  marketingRole: 80,
 };
 
 export interface CareerApplicationInput {
@@ -33,6 +34,7 @@ export interface CareerApplicationInput {
   utmTerm: string;
   utmContent: string;
   landingPage: string;
+  marketingRole: string;
 }
 
 export type ApplicationResult =
@@ -69,6 +71,7 @@ export function validateApplication(body: unknown): CareerApplicationInput | str
     utmTerm: str("utmTerm"),
     utmContent: str("utmContent"),
     landingPage: str("landingPage"),
+    marketingRole: str("marketingRole"),
   };
 
   for (const key of Object.keys(MAX) as (keyof typeof MAX)[]) {

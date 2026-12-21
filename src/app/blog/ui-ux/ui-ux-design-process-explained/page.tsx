@@ -120,7 +120,7 @@ export default function UiUxDesignProcessExplainedPage() {
 
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/ui-ux/ui-ux-design-process-explained"
+          href="https://nsldigitallab.com/blog/ui-ux/ui-ux-design-process-explained"
         />
 
         <meta

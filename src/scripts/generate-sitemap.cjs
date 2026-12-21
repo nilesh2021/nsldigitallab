@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const config = require("./sitemap.config.cjs");
-const { STATIC_ROUTES } = require("../seo/routes.cjs");
+const { getPublicRoutes } = require("./public-routes.cjs");
 const APP_DIR = path.join(__dirname, "../app");
 function routeToPage(route) {
   if (route === "/") {
@@ -38,63 +38,8 @@ function getLastModified(route) {
   return stats.mtime.toISOString();
 }
 
-// Recursively find all page.tsx files
-function getRoutes(dir, parentRoute = "") {
-  const items = fs.readdirSync(dir, {
-    withFileTypes: true,
-  });
+const routes = getPublicRoutes();
 
-  let routes = [];
-
-  const hasPage = items.some(
-    (item) =>
-      item.isFile() &&
-      item.name === "page.tsx"
-  );
-
-  if (hasPage) {
-    routes.push(parentRoute || "/");
-  }
-
-  for (const item of items) {
-    if (!item.isDirectory()) continue;
-
-    // Ignore private folders
-    if (item.name.startsWith("_")) continue;
-
-    // Ignore dynamic folders ([slug], [id], etc.)
-    if (item.name.startsWith("[")) continue;
-
-    // Ignore configured folders
-    if (config.ignoredFolders.includes(item.name)) continue;
-
-    routes.push(
-      ...getRoutes(
-        path.join(dir, item.name),
-        `${parentRoute}/${item.name}`.replace(/\/+/g, "/")
-      )
-    );
-  }
-
-  return routes;
-}
-
-let routes = [
-  ...STATIC_ROUTES,
-  ...getRoutes(APP_DIR),
-];
-routes = [...new Set(routes)];
- 
- 
-
-// Remove ignored routes
-routes = routes.filter(
-  (route) => !config.ignoredRoutes.includes(route)
-);
-
-// Sort alphabetically
-routes.sort();
- 
 function getPriority(route) {
   if (route === "/") return 1.0;
 

@@ -34,6 +34,15 @@ module.exports = {
   ignoredRoutes: [
     "/404",
     "/500",
+    "/career-crud",
+    "/best-ai-tools-for-marketers",
+    "/best-chatgpt-tools-for-marketers",
+    "/blog/ai-tools/chatgpt-vs-gemini-vs-claude",
+    "/blog/seo/local-seo-guide",
+    "/blog/ui-ux/how-to-create-style-guide",
+    "/learn/digital-marketing",
+    "/learn/seo",
+    "/claude-ai",
     "/resources/figma-ui-kit",
     "/resources/resume-template",
     "/careers/digital-marketing-internship",
@@ -41,5 +50,6 @@ module.exports = {
     "/careers/wordpress-developer-job",
     "/careers/ui-ux-designer-remote-job",
     "/careers/thank-you",
+    "/contact/thank-you",
   ],
 };

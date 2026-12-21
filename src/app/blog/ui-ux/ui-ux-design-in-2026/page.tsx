@@ -50,7 +50,7 @@ export default function UiUxFuture2026Page() {
 
                 <link
                     rel="canonical"
-                    href="https://www.nsldigitallab.co.in/blog/ui-ux/ui-ux-design-in-2026"
+                    href="https://nsldigitallab.com/blog/ui-ux/ui-ux-design-in-2026"
                 />
             </Helmet>
 

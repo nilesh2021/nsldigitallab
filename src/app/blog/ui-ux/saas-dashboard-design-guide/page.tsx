@@ -22,7 +22,7 @@ export default function SaasDashboardDesignGuide() {
 
                 <link
                     rel="canonical"
-                    href="https://www.nsldigitallab.co.in/blog/ui-ux/saas-dashboard-design-guide"
+                    href="https://nsldigitallab.com/blog/ui-ux/saas-dashboard-design-guide"
                 />
             </Helmet>
 

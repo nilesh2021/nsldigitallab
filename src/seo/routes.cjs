@@ -1,21 +1,6 @@
-/** Routes rendered to static HTML at build time (see src/scripts/prerender.mjs). */
-const PRERENDER_ROUTES = [
-  "/careers",
-  "/careers/data-entry-remote-job",
-  "/careers/data-entry-jobs-remote",
-  "/careers/digital-marketing-executive-job",
-  "/careers/video-creator-freelancer-job",
-  "/careers/content-writer-job",
-  "/careers/seo-executive-job",
-  "/careers/ui-ux-designer-job",
-  "/blog/career/how-to-get-remote-data-entry-jobs-in-india",
-  "/blog/career/data-entry-skills-for-beginners",
-  "/blog/career/how-to-check-if-remote-data-entry-job-is-legit",
-];
+/** Prerender list: src/scripts/public-routes.cjs (same URLs as sitemap). */
 
 module.exports = {
-  PRERENDER_ROUTES,
-
   STATIC_ROUTES: [
     "/",
 
@@ -41,7 +26,6 @@ module.exports = {
     "/services/ui-ux-design",
     "/services/social-media-marketing",
 
-    "/claude-ai",
     "/free-website-templates",
 
     "/case-studies",
@@ -50,9 +34,6 @@ module.exports = {
     "/seo-internship-pune",
     "/seo-internship-mumbai",
     "/remote-seo-internship",
-
-    "/best-ai-tools-for-marketers",
-    "/best-chatgpt-tools-for-marketers",
 
     "/resources/career",
     "/resources/career/free-ats-resume-checklist",

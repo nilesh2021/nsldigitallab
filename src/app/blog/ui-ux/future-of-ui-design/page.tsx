@@ -42,7 +42,7 @@ export default function FutureOfUiDesignPage() {
 
                 <link
                     rel="canonical"
-                    href="https://www.nsldigitallab.co.in/blog/ui-ux/future-of-ui-design"
+                    href="https://nsldigitallab.com/blog/ui-ux/future-of-ui-design"
                 />
 
                 <meta
@@ -59,7 +59,7 @@ export default function FutureOfUiDesignPage() {
                 />
                 <meta
                     property="og:url"
-                    content="https://www.nsldigitallab.co.in/blog/ui-ux/future-of-ui-design"
+                    content="https://nsldigitallab.com/blog/ui-ux/future-of-ui-design"
                 />
                 <meta property="og:type" content="article" />
                 <meta name="twitter:card" content="summary_large_image" />

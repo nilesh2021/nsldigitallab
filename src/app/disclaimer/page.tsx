@@ -1,9 +1,15 @@
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import SEO from "../../seo/SEO";
 
 export default function DisclaimerPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#202851] to-[#131a3d] text-white">
+      <SEO
+        title="Disclaimer | NSL Digital Lab"
+        description="Disclaimer for NSL Digital Lab website content and services."
+        canonical="/disclaimer"
+      />
 
       {/* Navigation */}
       <Navigation />

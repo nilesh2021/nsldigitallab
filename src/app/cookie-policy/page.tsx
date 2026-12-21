@@ -1,9 +1,15 @@
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import SEO from "../../seo/SEO";
 
 export default function CookiePolicyPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#202851] to-[#131a3d] text-white">
+      <SEO
+        title="Cookie Policy | NSL Digital Lab"
+        description="How NSL Digital Lab uses cookies and similar technologies."
+        canonical="/cookie-policy"
+      />
 
       {/* Navigation */}
       <Navigation />

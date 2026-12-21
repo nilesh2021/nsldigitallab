@@ -66,7 +66,7 @@ export default function HowToCreateStyleGuidePage() {
         />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/ui-ux/how-to-create-style-guide"
+          href="https://nsldigitallab.com/blog/ui-ux/how-to-create-style-guide"
         />
       </Helmet>
 

@@ -4,7 +4,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { PRERENDER_ROUTES } = require("../seo/routes.cjs");
+const { getPublicRoutes } = require("./public-routes.cjs");
+const PRERENDER_ROUTES = getPublicRoutes();
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const distDir = path.join(root, "dist");
@@ -26,8 +27,11 @@ for (const route of PRERENDER_ROUTES) {
       .replace("</head>", `${head}\n</head>`)
       .replace(/<div id="root">\s*<\/div>/, `<div id="root">${html}</div>`);
 
-    // `/careers/x` -> dist/careers/x.html, served by Vercel `cleanUrls`.
-    const outFile = path.join(distDir, `${route.replace(/^\//, "")}.html`);
+    // `/` -> dist/index.html; `/careers/x` -> dist/careers/x.html (Vercel cleanUrls).
+    const outFile =
+      route === "/"
+        ? path.join(distDir, "index.html")
+        : path.join(distDir, `${route.replace(/^\//, "")}.html`);
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, page);
 

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SEO from "../../../seo/SEO";
 import { PAGE_SEO } from "../../../seo/pages";
 import Navigation from "../../components/Navigation";
@@ -12,18 +12,21 @@ import RelatedRoles from "../components/RelatedRoles";
 import ClosedJobNotice from "../components/ClosedJobNotice";
 import CareerApplyModal from "../components/CareerApplyModal";
 import CareerApplySuccess from "../components/CareerApplySuccess";
-import { trackJobApplication } from "../../../utils/analytics";
 import JobPostingSchema from "../../../seo/schemas/JobPostingSchema";
 import {
   applicationErrorMessage,
   validateOptionalResumeUrl,
 } from "../utils/applyValidation";
 import CareerApplyFormError from "../components/CareerApplyFormError";
+import CareerMarketingOptIn from "../components/CareerMarketingOptIn";
+import { finishCareerApplication } from "../utils/afterCareerApplySuccess";
 
 export default function SeoExecutiveJob() {
+    const navigate = useNavigate();
     const [showModal, setShowModal] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [submitError, setSubmitError] = useState("");
+    const [marketingOptIn, setMarketingOptIn] = useState(false);
     const [name, setName] = useState("");
     const [phone, setPhone] = useState("");
     const [email, setEmail] = useState("");
@@ -68,6 +71,7 @@ const handleSubmit = async (e: React.FormEvent) => {
       message: "",
       jobTitle: JOB.applicationJobTitle,
       jobSlug: "seo-executive-job",
+      marketingOptIn,
     });
 
     if (!result.success) {
@@ -75,12 +79,12 @@ const handleSubmit = async (e: React.FormEvent) => {
       return;
     }
 
-    trackJobApplication(result, "seo-executive-job", JOB.applicationJobTitle);
-    setSubmitted(true);
     setName("");
     setPhone("");
     setEmail("");
     setResume("");
+    setMarketingOptIn(false);
+    finishCareerApplication(navigate, result, "seo-executive-job", JOB.applicationJobTitle);
 
   } catch (error) {
     console.error(error);
@@ -403,6 +407,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                                 className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
                             />
                         </div>
+                        <CareerMarketingOptIn
+                          checked={marketingOptIn}
+                          onChange={setMarketingOptIn}
+                          id="seo-marketing-opt-in"
+                        />
                         <CareerApplyFormError message={submitError} />
                         <button
                             type="submit"

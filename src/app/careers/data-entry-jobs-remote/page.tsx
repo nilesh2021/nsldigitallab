@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import SEO from "../../../seo/SEO";
 import { PAGE_SEO } from "../../../seo/pages";
@@ -13,7 +13,8 @@ import RelatedRoles from "../components/RelatedRoles";
 import ClosedJobNotice from "../components/ClosedJobNotice";
 import CareerApplyModal from "../components/CareerApplyModal";
 import CareerApplySuccess from "../components/CareerApplySuccess";
-import { trackJobApplication } from "../../../utils/analytics";
+import CareerMarketingOptIn from "../components/CareerMarketingOptIn";
+import { finishCareerApplication } from "../utils/afterCareerApplySuccess";
 import FAQSchema from "../../../seo/schemas/FAQSchema";
 import { submitCareerApplication } from "../../../services/career";
 import {
@@ -25,6 +26,7 @@ import CareerApplyFormError from "../components/CareerApplyFormError";
 const faqs = JOB.faqItems ?? [];
 
 export default function DataEntryJobsRemote() {
+  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [name, setName] = useState("");
@@ -33,6 +35,7 @@ export default function DataEntryJobsRemote() {
   const [resume, setResume] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const closeApplyModal = () => {
@@ -72,6 +75,7 @@ export default function DataEntryJobsRemote() {
         message: "",
         jobSlug: "data-entry-jobs-remote",
         jobTitle: JOB.applicationJobTitle,
+        marketingOptIn,
       });
 
       if (!result.success) {
@@ -79,12 +83,12 @@ export default function DataEntryJobsRemote() {
         return;
       }
 
-      setSubmitted(true);
-      trackJobApplication(result, "data-entry-jobs-remote", JOB.applicationJobTitle);
       setName("");
       setPhone("");
       setEmail("");
       setResume("");
+      setMarketingOptIn(false);
+      finishCareerApplication(navigate, result, "data-entry-jobs-remote", JOB.applicationJobTitle);
     } catch (error) {
       console.error(error);
       setSubmitError("Network error. Check your connection and try again.");
@@ -389,6 +393,11 @@ export default function DataEntryJobsRemote() {
                         className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                       />
                     </div>
+                    <CareerMarketingOptIn
+                      checked={marketingOptIn}
+                      onChange={setMarketingOptIn}
+                      id="dejr-marketing-opt-in"
+                    />
                     <CareerApplyFormError message={submitError} />
                     <button
                       type="submit"

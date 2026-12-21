@@ -62,7 +62,7 @@ export default function EarningMoneyWithAffiliateMarketingPage() {
         />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/affiliate-marketing/earning-money-with-affiliate-marketing"
+          href="https://nsldigitallab.com/blog/affiliate-marketing/earning-money-with-affiliate-marketing"
         />
       </Helmet>
 

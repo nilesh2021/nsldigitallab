@@ -3,6 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.nsldigitallab.com" }],
+      "destination": "https://nsldigitallab.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/resources/figma-ui-kit",
       "destination": "/resources/figma-website-wireframe-kit",
       "permanent": true
@@ -14,8 +20,9 @@
     }
   ],
   "rewrites": [
+    { "handle": "filesystem" },
     {
-      "source": "/((?!api/).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

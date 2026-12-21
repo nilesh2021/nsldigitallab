@@ -124,7 +124,7 @@ export default function BestAiToolsForDesignersPage() {
         <meta name="robots" content="index, follow" />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/ai-tools/best-ai-tools-for-designers"
+          href="https://nsldigitallab.com/blog/ai-tools/best-ai-tools-for-designers"
         />
         <meta
           property="og:title"
@@ -140,7 +140,7 @@ export default function BestAiToolsForDesignersPage() {
         />
         <meta
           property="og:url"
-          content="https://www.nsldigitallab.co.in/blog/ai-tools/best-ai-tools-for-designers"
+          content="https://nsldigitallab.com/blog/ai-tools/best-ai-tools-for-designers"
         />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />

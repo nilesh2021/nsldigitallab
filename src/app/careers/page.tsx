@@ -19,6 +19,7 @@ import CareerForm from "../components/CareerForm";
 import { PAGE_SEO } from "../../seo/pages";
 import SEO from "../../seo/SEO";
 import { CAREER_JOBS, JOB_URL } from "./data/jobs";
+import CareerJobAlertsBar from "./components/CareerJobAlertsBar";
 
 const LISTING_ORDER = [
   "ui-ux-designer-job",
@@ -138,6 +139,7 @@ export default function CareersPage() {
     <>
       <SEO {...PAGE_SEO.careers} />
       <Navigation />
+      <CareerJobAlertsBar />
 
       <main className="min-h-screen bg-white text-[#0f172a]">
         <section className="relative overflow-hidden bg-[#060b14] pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pt-36">

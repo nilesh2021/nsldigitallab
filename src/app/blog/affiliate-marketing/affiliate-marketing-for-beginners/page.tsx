@@ -83,7 +83,7 @@ export default function AffiliateMarketingForBeginnersPage() {
         <meta name="robots" content="index, follow" />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/affiliate-marketing/affiliate-marketing-for-beginners"
+          href="https://nsldigitallab.com/blog/affiliate-marketing/affiliate-marketing-for-beginners"
         />
         <meta
           property="og:title"
@@ -99,7 +99,7 @@ export default function AffiliateMarketingForBeginnersPage() {
         />
         <meta
           property="og:url"
-          content="https://www.nsldigitallab.co.in/blog/affiliate-marketing/affiliate-marketing-for-beginners"
+          content="https://nsldigitallab.com/blog/affiliate-marketing/affiliate-marketing-for-beginners"
         />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />

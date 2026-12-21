@@ -137,7 +137,7 @@ export default function SeoServicesPage() {
 
         <link
           rel="canonical"
-          href="https://nsldigitallab.comservices/seo-services"
+          href="https://nsldigitallab.com/services/seo-services"
         />
 
         {/* Open Graph */}
@@ -158,7 +158,7 @@ export default function SeoServicesPage() {
 
         <meta
           property="og:url"
-          content="https://nsldigitallab.comservices/seo-services"
+          content="https://nsldigitallab.com/services/seo-services"
         />
 
         {/* Twitter */}
@@ -184,7 +184,7 @@ export default function SeoServicesPage() {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "NSL Digital Lab",
-      "url": "https://nsldigitallab.comservices/seo-services",
+      "url": "https://nsldigitallab.com/services/seo-services",
       "serviceType": "SEO Services",
       "description": "Professional SEO services including technical SEO, local SEO, keyword research, and content optimization.",
       "areaServed": "Worldwide",

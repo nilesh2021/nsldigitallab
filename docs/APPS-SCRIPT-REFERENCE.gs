@@ -114,6 +114,7 @@ function doPost(e) {
         data.utmMedium || "",
         data.utmCampaign || "",
         data.landingPage || "",
+        data.marketingRole || "",
         new Date(),
       ]);
 

@@ -89,6 +89,7 @@ export default function CareerForm({ jobTitle }: Props) {
 
       trackJobApplication(result, jobSlug, applicationJobTitle);
 
+      setMarketingOptIn(false);
       setForm({
         name: "",
         email: "",

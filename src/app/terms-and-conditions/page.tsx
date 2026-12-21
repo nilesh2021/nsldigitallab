@@ -1,9 +1,15 @@
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import SEO from "../../seo/SEO";
 
 export default function TermsAndConditionsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#202851] to-[#131a3d] text-white">
+      <SEO
+        title="Terms and Conditions | NSL Digital Lab"
+        description="Terms and conditions for using NSL Digital Lab website and services."
+        canonical="/terms-and-conditions"
+      />
 
       {/* Navigation */}
       <Navigation />

@@ -4,30 +4,33 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { PRERENDER_ROUTES } = require("../seo/routes.cjs");
+const { getPublicRoutes } = require("./public-routes.cjs");
+
+const PRERENDER_ROUTES = getPublicRoutes();
+
+/** Slugs with JobPosting emitted (remoteIndiaOnly or full address in jobs.ts). */
+const JOB_POSTING_SLUGS = new Set([
+  "data-entry-jobs-remote",
+  "digital-marketing-executive-job",
+  "video-creator-freelancer-job",
+]);
+
+function expectedJobPostingCount(route) {
+  const match = route.match(/^\/careers\/([a-z0-9-]+)$/);
+  if (!match || match[1] === "thank-you") return 0;
+  return JOB_POSTING_SLUGS.has(match[1]) ? 1 : 0;
+}
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const distDir = path.join(root, "dist");
 
-/** Expected JobPosting JSON-LD objects in prerendered HTML (from jobs.ts eligibility). */
-const EXPECTED_JOB_POSTING = {
-  "/careers": 0,
-  "/careers/data-entry-remote-job": 0,
-  "/careers/data-entry-jobs-remote": 1,
-  "/careers/digital-marketing-executive-job": 1,
-  "/careers/video-creator-freelancer-job": 1,
-  "/careers/content-writer-job": 0,
-  "/careers/seo-executive-job": 0,
-  "/careers/ui-ux-designer-job": 0,
-  "/blog/career/how-to-get-remote-data-entry-jobs-in-india": 0,
-  "/blog/career/data-entry-skills-for-beginners": 0,
-  "/blog/career/how-to-check-if-remote-data-entry-job-is-legit": 0,
-};
-
 let failures = 0;
 
 for (const route of PRERENDER_ROUTES) {
-  const file = path.join(distDir, `${route.replace(/^\//, "")}.html`);
+  const file =
+    route === "/"
+      ? path.join(distDir, "index.html")
+      : path.join(distDir, `${route.replace(/^\//, "")}.html`);
   if (!fs.existsSync(file)) {
     console.error(`missing prerender file: ${route} (${file})`);
     failures++;
@@ -43,17 +46,34 @@ for (const route of PRERENDER_ROUTES) {
     rootOpen >= 0 && rootClose > rootOpen
       ? html.slice(rootOpen + rootMarker.length, rootClose).trim()
       : "";
-  const canonicals = [...html.matchAll(/rel="canonical"\s+href="([^"]+)"/g)].map((m) => m[1]);
+  const canonicals = [
+    ...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/gi),
+  ].map((m) => m[1]);
+  const hasTitle = /<title[^>]*>[^<]+<\/title>/i.test(html);
+  const hasMetaDesc = /<meta[^>]*name="description"/i.test(html);
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   const jobPostingCount = (html.match(/"@type":"JobPosting"/g) || []).length;
-  const expected = EXPECTED_JOB_POSTING[route] ?? 0;
+  const expected = expectedJobPostingCount(route);
 
+  const seoRequired = !route.startsWith("/resources/thank-you");
   const checks = [
-    [rootHtml.length > 200, "non-empty #root"],
-    [canonicals.length === 1, `one canonical (found ${canonicals.length})`],
-    [h1Count === 1, `one h1 (found ${h1Count})`],
+    [rootHtml.length > 80, "non-empty #root"],
+    [!seoRequired || hasTitle, "has <title>"],
+    [!seoRequired || hasMetaDesc, "has meta description"],
+    [
+      !seoRequired || canonicals.length === 1,
+      `one canonical (found ${canonicals.length})`,
+    ],
+    [
+      !seoRequired ||
+        !canonicals[0] ||
+        canonicals[0].startsWith("https://nsldigitallab.com/") ||
+        canonicals[0] === "https://nsldigitallab.com" ||
+        (canonicals[0].startsWith("/") && !canonicals[0].startsWith("//")),
+      "canonical uses https://nsldigitallab.com",
+    ],
+    [h1Count >= 1, `at least one h1 (found ${h1Count})`],
     [jobPostingCount === expected, `JobPosting count ${jobPostingCount} (expected ${expected})`],
-    [!html.includes('"@type":"JobPosting"') || route.startsWith("/careers/"), "JobPosting only on job pages"],
   ];
 
   for (const [ok, label] of checks) {

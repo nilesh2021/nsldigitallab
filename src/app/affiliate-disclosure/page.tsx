@@ -1,9 +1,15 @@
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import SEO from "../../seo/SEO";
 
 export default function AffiliateDisclosurePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#202851] to-[#131a3d] text-white">
+      <SEO
+        title="Affiliate Disclosure | NSL Digital Lab"
+        description="Affiliate disclosure for NSL Digital Lab reviews and recommendations."
+        canonical="/affiliate-disclosure"
+      />
 
       {/* Navigation */}
       <Navigation />

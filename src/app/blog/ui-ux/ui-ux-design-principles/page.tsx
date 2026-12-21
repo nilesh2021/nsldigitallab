@@ -79,7 +79,7 @@ export default function UiUxDesignPrinciplesPage() {
         />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/ui-ux/ui-ux-design-principles"
+          href="https://nsldigitallab.com/blog/ui-ux/ui-ux-design-principles"
         />
       </Helmet>
 

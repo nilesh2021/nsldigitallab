@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import SEO from "../../../seo/SEO";
 import { PAGE_SEO } from "../../../seo/pages";
@@ -11,7 +11,7 @@ import RelatedRoles from "../components/RelatedRoles";
 import ClosedJobNotice from "../components/ClosedJobNotice";
 import CareerApplyModal from "../components/CareerApplyModal";
 import CareerApplySuccess from "../components/CareerApplySuccess";
-import { trackJobApplication } from "../../../utils/analytics";
+import { finishCareerApplication } from "../utils/afterCareerApplySuccess";
 import FAQSchema from "../../../seo/schemas/FAQSchema";
 import { submitCareerApplication } from "../../../services/career";
 import {
@@ -26,6 +26,7 @@ const faqs = JOB.faqItems ?? [];
 const SLUG = "video-creator-freelancer-job";
 
 export default function VideoCreatorFreelancerJob() {
+  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [name, setName] = useState("");
@@ -88,13 +89,13 @@ export default function VideoCreatorFreelancerJob() {
         return;
       }
 
-      setSubmitted(true);
-      trackJobApplication(result, SLUG, JOB.applicationJobTitle);
       setName("");
       setPhone("");
       setEmail("");
       setResume("");
       setMessage("");
+      setMarketingOptIn(false);
+      finishCareerApplication(navigate, result, SLUG, JOB.applicationJobTitle);
     } catch (error) {
       console.error(error);
       setSubmitError("Network error. Check your connection and try again.");

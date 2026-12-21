@@ -1,4 +1,4 @@
-
+import SEO from "../../seo/SEO";
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import JobCard from './components/JobCard';
@@ -11,6 +11,7 @@ export default function CareerCrudPage() {
     
     return (
         <>
+            <SEO title="Careers admin" canonical="/career-crud" robots="noindex, nofollow" />
 
             <Navigation />
 

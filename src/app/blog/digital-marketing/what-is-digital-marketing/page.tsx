@@ -81,7 +81,7 @@ export default function WhatIsDigitalMarketingPage() {
         <meta name="robots" content="index, follow" />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/digital-marketing/what-is-digital-marketing"
+          href="https://nsldigitallab.com/blog/digital-marketing/what-is-digital-marketing"
         />
         <meta
           property="og:title"
@@ -97,7 +97,7 @@ export default function WhatIsDigitalMarketingPage() {
         />
         <meta
           property="og:url"
-          content="https://www.nsldigitallab.co.in/blog/digital-marketing/what-is-digital-marketing"
+          content="https://nsldigitallab.com/blog/digital-marketing/what-is-digital-marketing"
         />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />

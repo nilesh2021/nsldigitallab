@@ -1,4 +1,5 @@
 import { getStoredCareerAttribution } from "../utils/campaignAttribution.ts";
+import { marketingRoleForJobSlug } from "../app/careers/utils/jobMarketingRole.ts";
 
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbxRaUoQNewWCzj8MQHEUkQplWd8oAUBxrCfa-7Optv5jtcEO4U5N_zzPZncjx-LWYLB/exec";
@@ -23,6 +24,7 @@ export interface CareerApplicationData {
   jobSlug?: string;
   message: string;
   marketingOptIn?: boolean;
+  marketingRole?: string;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -42,6 +44,9 @@ function withAttribution(data: CareerApplicationData): CareerApplicationData {
     utmContent: data.utmContent ?? att.utmContent,
     landingPage: data.landingPage ?? att.landingPage,
     marketingOptIn: Boolean(data.marketingOptIn),
+    marketingRole: data.marketingOptIn
+      ? (data.marketingRole ?? marketingRoleForJobSlug(data.jobSlug ?? "general"))
+      : "",
   };
 }
 

@@ -62,7 +62,7 @@ export default function HowPaidAdvertisingWorksPage() {
         />
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/digital-marketing/how-paid-advertising-works"
+          href="https://nsldigitallab.com/blog/digital-marketing/how-paid-advertising-works"
         />
       </Helmet>
 

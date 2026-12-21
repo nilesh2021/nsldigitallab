@@ -131,7 +131,7 @@ export default function BestAIToolsStudentsPage() {
         {/* CANONICAL */}
         <link
           rel="canonical"
-          href="https://www.nsldigitallab.co.in/blog/ai-tools/best-ai-tools-for-college-students"
+          href="https://nsldigitallab.com/blog/ai-tools/best-ai-tools-for-college-students"
         />
 
         {/* OPEN GRAPH */}
@@ -147,12 +147,12 @@ export default function BestAIToolsStudentsPage() {
 
         <meta
           property="og:image"
-          content="https://www.nsldigitallab.co.in/images/blog/ai-student.jpg"
+          content="https://nsldigitallab.com/images/blog/ai-student.jpg"
         />
 
         <meta
           property="og:url"
-          content="https://www.nsldigitallab.co.in/blog/ai-tools/best-ai-tools-for-college-students"
+          content="https://nsldigitallab.com/blog/ai-tools/best-ai-tools-for-college-students"
         />
 
         <meta
@@ -178,7 +178,7 @@ export default function BestAIToolsStudentsPage() {
 
         <meta
           name="twitter:image"
-          content="https://www.nsldigitallab.co.in/images/blog/ai-student.jpg"
+          content="https://nsldigitallab.com/images/blog/ai-student.jpg"
         />
       </Helmet>
 
