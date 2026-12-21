@@ -8,10 +8,14 @@ const { getPublicRoutes } = require("./public-routes.cjs");
 
 const PRERENDER_ROUTES = getPublicRoutes();
 
-/** Slugs with JobPosting emitted (remoteIndiaOnly or full address in jobs.ts). */
+/** All open `/careers/*` job detail slugs must emit exactly one JobPosting in prerender HTML. */
 const JOB_POSTING_SLUGS = new Set([
+  "content-writer-job",
   "data-entry-jobs-remote",
+  "data-entry-remote-job",
   "digital-marketing-executive-job",
+  "seo-executive-job",
+  "ui-ux-designer-job",
   "video-creator-freelancer-job",
 ]);
 

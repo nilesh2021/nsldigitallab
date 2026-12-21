@@ -14,13 +14,13 @@ Do not add placeholder values to make a row “eligible”.
 
 | Slug | JobPosting in HTML | TELECOMMUTE + India | Missing required / employer facts |
 |------|-------------------|---------------------|-----------------------------------|
-| `data-entry-jobs-remote` | Yes (when open) | Yes (explicit FAQ/page copy) | `validThrough`; salary amount + pay period for optional `baseSalary` |
-| `digital-marketing-executive-job` | Yes (when open) | Yes | `validThrough`; salary amount + pay period |
-| `video-creator-freelancer-job` | Yes (when open) | Yes (freelancer, India remote) | `validThrough`; per-project pay not in schema `baseSalary` |
-| `data-entry-remote-job` | No | No (WFH stated, not India-only) | Confirm fully remote within India; `validThrough`; salary period |
-| `content-writer-job` | No | No | `datePosted`; confirm India-remote; `validThrough`; salary period |
-| `seo-executive-job` | No | No | `datePosted`; confirm India-remote; `validThrough`; salary period |
-| `ui-ux-designer-job` | No | No | Location basis (Pune address or confirmed India-remote); resolve `conflicts[]` (employment, experience, salary); `validThrough` |
+| `data-entry-jobs-remote` | Yes (when open) | Yes | Optional `baseSalary` if salary amount + pay period confirmed |
+| `digital-marketing-executive-job` | Yes (when open) | Yes | Optional `baseSalary` if salary amount + pay period confirmed |
+| `video-creator-freelancer-job` | Yes (when open) | Yes | Per-project pay not in schema `baseSalary` |
+| `data-entry-remote-job` | Yes (when open) | Yes | Optional `baseSalary`; salary period on info bar |
+| `content-writer-job` | Yes (when open) | Yes | Optional `baseSalary`; salary period |
+| `seo-executive-job` | Yes (when open) | Yes | Optional `baseSalary`; salary period |
+| `ui-ux-designer-job` | Yes (when open) | Yes | Resolve listing vs info bar conflicts when employer confirms |
 
 ## Pages without JobPosting
 

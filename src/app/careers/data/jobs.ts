@@ -83,10 +83,11 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     applicationJobTitle: "Data Entry Remote Job",
     status: "open",
     description:
-      "<p>NSL Digital Lab is looking for detail-oriented individuals for remote data entry positions. Candidates should possess basic computer knowledge, strong attention to detail, and the ability to manage data accurately.</p><p>Responsibilities: enter and update data accurately; verify information and correct errors; maintain company records; generate reports when required; ensure data confidentiality.</p><p>Requirements: basic computer skills; MS Excel and Google Sheets; good typing speed; attention to detail; internet connection.</p>",
+      "<p>NSL Digital Lab is looking for detail-oriented individuals for remote data entry positions. Candidates should possess basic computer knowledge, strong attention to detail, and the ability to manage data accurately.</p><p>This is a fully remote role. You can work from home anywhere in India with a laptop and a stable internet connection.</p><p>Responsibilities: enter and update data accurately; verify information and correct errors; maintain company records; generate reports when required; ensure data confidentiality.</p><p>Requirements: basic computer skills; MS Excel and Google Sheets; good typing speed; attention to detail; internet connection.</p>",
     datePosted: "2026-06-17",
+    validThrough: "2027-06-17",
     employmentType: ["PART_TIME"],
-    remoteIndiaOnly: false,
+    remoteIndiaOnly: true,
     infoBar: { location: "Remote", jobType: "Part-Time", experience: "0-2 Years", salary: FIVE_TO_TEN_K },
     listing: {
       title: "Data Entry Operator",
@@ -112,7 +113,6 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     conflicts: [
       "Page FAQ says part-time or full-time 'may be available'; info bar says Part-Time.",
       "Listing says 'Fresher welcome'; info bar says 0-2 Years.",
-      "FAQ says work from home but does not state fully remote within India (schema TELECOMMUTE not set).",
     ],
     relatedSlugs: ["data-entry-jobs-remote", "content-writer-job"],
   },
@@ -124,6 +124,7 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     description:
       "<p>NSL Digital Lab is hiring for remote data entry jobs focused on our digital products, not generic office records. You will enter, check, and update catalog rows for template bundles, resource PDFs, Figma wireframe kits, ChatGPT prompt packs, and course or module listings so customers and the team can find the right file every time.</p><p>This is a fully remote role. You can work from home anywhere in India with a laptop and a stable internet connection.</p>",
     datePosted: "2026-10-06",
+    validThrough: "2027-10-06",
     employmentType: ["PART_TIME"],
     remoteIndiaOnly: true,
     infoBar: { location: "Remote", jobType: "Part-Time", experience: "0–2 Years", salary: FIVE_TO_TEN_K_EN_DASH },
@@ -174,6 +175,7 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     description:
       "<p>NSL Digital Lab is hiring for remote digital marketing executive jobs, not an SEO-only seat. You will plan and run search, social, paid ads, and content for client websites and our in-house digital products so campaigns stay consistent and measurable week to week.</p><p>This is a fully remote role. You can work from home anywhere in India with a laptop and a stable internet connection.</p>",
     datePosted: "2026-10-06",
+    validThrough: "2027-10-06",
     employmentType: ["PART_TIME"],
     remoteIndiaOnly: true,
     infoBar: { location: "Remote", jobType: "Part-Time", experience: "0–2 Years", salary: FIVE_TO_TEN_K_EN_DASH },
@@ -221,9 +223,11 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     applicationJobTitle: "Content Writer Job",
     status: "open",
     description:
-      "<p>NSL Digital Lab is looking for detail-oriented individuals for remote content writing positions. Candidates should possess strong writing skills, good grammar, and the ability to create engaging content for various platforms.</p>",
+      "<p>NSL Digital Lab is looking for detail-oriented individuals for remote content writing positions. Candidates should possess strong writing skills, good grammar, and the ability to create engaging content for various platforms.</p><p>This is a fully remote role. You can work from home anywhere in India with a laptop and a stable internet connection.</p>",
+    datePosted: "2026-06-17",
+    validThrough: "2027-06-17",
     employmentType: ["PART_TIME"],
-    remoteIndiaOnly: false,
+    remoteIndiaOnly: true,
     infoBar: { location: "Remote", jobType: "Part-Time", experience: "0-2 Years", salary: FIVE_TO_TEN_K },
     listing: {
       title: "Content Writer",
@@ -248,7 +252,6 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     ],
     conflicts: [
       "Previous metadata advertised 'part-time and full-time'; info bar says Part-Time.",
-      "FAQ says work from home but does not state fully remote within India (schema TELECOMMUTE not set).",
     ],
     relatedSlugs: ["seo-executive-job", "digital-marketing-executive-job"],
   },
@@ -258,9 +261,11 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     applicationJobTitle: "SEO Executive Job",
     status: "open",
     description:
-      "<p>NSL Digital Lab is looking for passionate SEO Executives who can help improve website rankings, optimize content, conduct keyword research, and drive organic traffic through proven SEO strategies.</p>",
+      "<p>NSL Digital Lab is looking for passionate SEO Executives who can help improve website rankings, optimize content, conduct keyword research, and drive organic traffic through proven SEO strategies.</p><p>This is a fully remote role. You can work from home anywhere in India with a laptop and a stable internet connection.</p>",
+    datePosted: "2026-06-17",
+    validThrough: "2027-06-17",
     employmentType: ["PART_TIME"],
-    remoteIndiaOnly: false,
+    remoteIndiaOnly: true,
     infoBar: { location: "Remote", jobType: "Part-Time", experience: "0-2 Years", salary: FIVE_TO_TEN_K },
     listing: {
       title: "SEO Executive",
@@ -285,7 +290,6 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     ],
     conflicts: [
       "Previous metadata advertised 'part-time and full-time'; info bar says Part-Time.",
-      "FAQ says work from home but does not state fully remote within India (schema TELECOMMUTE not set).",
     ],
     relatedSlugs: ["digital-marketing-executive-job", "content-writer-job"],
   },
@@ -297,6 +301,7 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     description:
       "<p>NSL Digital Lab is hiring a freelance video creator and editor for remote work on short-form content that promotes our digital agency and YouTube channel. You will edit vertical and short videos (Reels, YouTube Shorts, and similar cuts), add captions and simple motion where needed, and deliver files ready to publish.</p><p>This is a fully remote freelancer role. You can work from home anywhere in India with your own laptop, editing software, and internet connection.</p><p>When you apply, share sample video links and your charges per short video or package so we can match projects to your rates.</p>",
     datePosted: "2026-11-04",
+    validThrough: "2027-11-04",
     employmentType: ["CONTRACTOR"],
     remoteIndiaOnly: true,
     infoBar: {
@@ -349,9 +354,11 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     applicationJobTitle: "UI/UX Designer",
     status: "open",
     description:
-      "<p>NSL Digital Lab is looking for a passionate and creative UI/UX Designer to design intuitive, user-friendly, and visually engaging digital experiences for web and mobile applications. You will collaborate with developers, project managers, and stakeholders to transform business requirements into modern, responsive, and user-centered interfaces.</p><p>You will work throughout the complete design process, including user research, competitor analysis, information architecture, wireframing, prototyping, visual interface design, and usability testing, using Figma to create high-fidelity mockups, interactive prototypes, and reusable design systems.</p>",
+      "<p>NSL Digital Lab is looking for a passionate and creative UI/UX Designer to design intuitive, user-friendly, and visually engaging digital experiences for web and mobile applications. You will collaborate with developers, project managers, and stakeholders to transform business requirements into modern, responsive, and user-centered interfaces.</p><p>This is a fully remote role. You can work from home anywhere in India with a laptop and a stable internet connection.</p><p>You will work throughout the complete design process, including user research, competitor analysis, information architecture, wireframing, prototyping, visual interface design, and usability testing, using Figma to create high-fidelity mockups, interactive prototypes, and reusable design systems.</p>",
     datePosted: "2026-06-27",
-    remoteIndiaOnly: false,
+    validThrough: "2027-06-27",
+    employmentType: ["PART_TIME"],
+    remoteIndiaOnly: true,
     infoBar: { location: "Remote", jobType: "Part-Time", experience: "0-2 Years", salary: "₹5K - ₹40K" },
     listing: {
       title: "UI/UX Designer",
@@ -365,7 +372,7 @@ export const CAREER_JOBS: Record<string, CareerJob> = {
     conflicts: [
       "Employment type: info bar says Part-Time; listing says Full Time; old schema said part/full time.",
       "Experience: info bar says 0-2 Years; listing says 1–3 years.",
-      "Location: page says Remote; page title and old schema say Pune.",
+      "Listing says Full Time; info bar and schema use Part-Time.",
       "Salary: info bar says ₹5K - ₹40K (no period); old schema said ₹5,00,000–9,00,000.",
     ],
     relatedSlugs: ["digital-marketing-executive-job", "content-writer-job"],
