@@ -215,9 +215,9 @@ export default function Navigation({
             <div className="min-w-0">
               <p className="truncate text-base font-semibold leading-none tracking-tight text-white">
                 NSL
-                <span className="ml-1 font-light text-slate-300 sm:ml-1.5">Digital Lab</span>
+                <span className="ml-1 font-medium text-white sm:ml-1.5">Digital Lab</span>
               </p>
-              <p className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500 lg:block">
+              <p className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.18em] text-slate-300 lg:block">
                 Design · Development · Growth
               </p>
             </div>
