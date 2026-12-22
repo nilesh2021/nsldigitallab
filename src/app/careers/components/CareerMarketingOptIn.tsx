@@ -16,16 +16,16 @@ export default function CareerMarketingOptIn({
 }: Props) {
   const label =
     variant === "dark"
-      ? "text-slate-400 group-hover:text-slate-300"
-      : "text-slate-600 group-hover:text-slate-700";
+      ? "text-slate-200 group-hover:text-white"
+      : "text-slate-700 group-hover:text-slate-900";
 
   return (
     <label
       htmlFor={id}
-      className={`group flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-3 text-sm ${
+      className={`group flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-3 text-sm leading-6 ${
         variant === "dark"
-          ? "border-white/[0.08] bg-white/[0.03]"
-          : "border-slate-200 bg-slate-50"
+          ? "border-cyan-400/30 bg-cyan-500/10"
+          : "border-blue-200 bg-blue-50"
       } ${className}`}
     >
       <input
@@ -33,11 +33,11 @@ export default function CareerMarketingOptIn({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+        className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
       />
       <span className={label}>
-        Email me about future freelance roles and NSL Digital Lab updates. You can unsubscribe
-        anytime. Optional — does not affect this application.
+        Also send me weekly remote &amp; fresher job alerts and free career resources from NSL
+        Digital Lab
       </span>
     </label>
   );

@@ -33,16 +33,49 @@ export interface CareerApplicationData {
   landingPage?: string;
 }
 
+function liveUrlAttribution(): {
+  utmSource: string;
+  utmMedium: string;
+  utmCampaign: string;
+  utmTerm: string;
+  utmContent: string;
+  landingPage: string;
+} {
+  const empty = {
+    utmSource: "",
+    utmMedium: "",
+    utmCampaign: "",
+    utmTerm: "",
+    utmContent: "",
+    landingPage: "",
+  };
+  if (typeof window === "undefined" || !window.location) return empty;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      utmSource: params.get("utm_source")?.trim() ?? "",
+      utmMedium: params.get("utm_medium")?.trim() ?? "",
+      utmCampaign: params.get("utm_campaign")?.trim() ?? "",
+      utmTerm: params.get("utm_term")?.trim() ?? "",
+      utmContent: params.get("utm_content")?.trim() ?? "",
+      landingPage: window.location.pathname.slice(0, 500),
+    };
+  } catch {
+    return empty;
+  }
+}
+
 function withAttribution(data: CareerApplicationData): CareerApplicationData {
   const att = getStoredCareerAttribution();
+  const live = liveUrlAttribution();
   return {
     ...data,
-    utmSource: data.utmSource ?? att.utmSource,
-    utmMedium: data.utmMedium ?? att.utmMedium,
-    utmCampaign: data.utmCampaign ?? att.utmCampaign,
-    utmTerm: data.utmTerm ?? att.utmTerm,
-    utmContent: data.utmContent ?? att.utmContent,
-    landingPage: data.landingPage ?? att.landingPage,
+    utmSource: data.utmSource ?? (att.utmSource || live.utmSource),
+    utmMedium: data.utmMedium ?? (att.utmMedium || live.utmMedium),
+    utmCampaign: data.utmCampaign ?? (att.utmCampaign || live.utmCampaign),
+    utmTerm: data.utmTerm ?? (att.utmTerm || live.utmTerm),
+    utmContent: data.utmContent ?? (att.utmContent || live.utmContent),
+    landingPage: data.landingPage || att.landingPage || live.landingPage,
     marketingOptIn: Boolean(data.marketingOptIn),
     marketingRole: data.marketingOptIn
       ? (data.marketingRole ?? marketingRoleForJobSlug(data.jobSlug ?? "general"))

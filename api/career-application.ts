@@ -37,6 +37,7 @@ export interface CareerApplicationInput {
   marketingRole: string;
 }
 
+import { addContactToBrevoList } from "./_lib/brevo.mjs";
 import {
   httpStatusForLead,
   interpretScriptResponse,
@@ -138,6 +139,7 @@ export async function POST(request: Request): Promise<Response> {
         return leadJson(502, { status: "failed", error: SCRIPT_ACCESS_DENIED });
       }
     }
+    await syncOptedInApplicantToBrevo(input, result);
     return leadJson(httpStatusForLead(result), result);
   } catch (error) {
     console.error("[career-application] Apps Script fetch failed", error);
@@ -145,6 +147,26 @@ export async function POST(request: Request): Promise<Response> {
       status: "failed",
       error: "We could not reach the application server. Please try again in a few minutes.",
     });
+  }
+}
+
+async function syncOptedInApplicantToBrevo(
+  input: CareerApplicationInput,
+  result: ApplicationResult,
+): Promise<void> {
+  if (!input.marketingOptIn) return;
+  if (result.status !== "confirmed" && result.status !== "unconfirmed") return;
+
+  try {
+    await addContactToBrevoList({
+      email: input.email,
+      name: input.name,
+      roleTag: input.marketingRole || marketingRoleFromSlug(input.jobSlug),
+      leadType: "career_application",
+      sourcePage: input.landingPage || "/careers/" + input.jobSlug,
+    });
+  } catch (error) {
+    console.error("[career-application] Brevo sync error", error);
   }
 }
 
