@@ -293,7 +293,11 @@ export default function BlogPage() {
                     {popularPosts.map((post) => (
                       <a
                         key={post.id}
-                        href={`/blog/${post.category}/${post.slug}`}
+                        href={
+                          "linkPath" in post && post.linkPath
+                            ? post.linkPath
+                            : `/blog/${post.category}/${post.slug}`
+                        }
                         className="group flex gap-3"
                       >
                         <img

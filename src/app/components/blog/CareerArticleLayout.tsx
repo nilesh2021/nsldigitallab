@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle, Layers3 } from "lucide-react";
+import { ArrowRight, Briefcase, CheckCircle, Layers3 } from "lucide-react";
 
 import Navigation from "../Navigation";
 import Footer from "../Footer";
@@ -8,6 +8,7 @@ import RelatedArticles from "./RelatedArticles";
 import JobAlertsBar from "../../../components/JobAlertsBar";
 import SEO from "../../../seo/SEO";
 import ArticleSchema from "../../../seo/schemas/ArticleSchema";
+import FAQSchema from "../../../seo/schemas/FAQSchema";
 import { SITE } from "../../../seo/schemas/constants";
 import { getBlogLinks } from "../../../data/blogInternalLinks";
 
@@ -15,6 +16,16 @@ export interface ArticleSection {
   id: string;
   title: string;
   body: ReactNode;
+}
+
+export interface ArticleFaq {
+  question: string;
+  answer: string;
+}
+
+export interface CareerCtaJob {
+  href: string;
+  label: string;
 }
 
 interface Props {
@@ -31,6 +42,58 @@ interface Props {
   sections: ArticleSection[];
   checklistTitle: string;
   checklist: string[];
+  faqs?: ArticleFaq[];
+  ctaJobs?: CareerCtaJob[];
+  alertTrack?: string;
+  alertSource?: string;
+  datePublished?: string;
+  dateModified?: string;
+}
+
+function CareerCtaBox({
+  heading,
+  jobs,
+}: {
+  heading: string;
+  jobs: CareerCtaJob[];
+}) {
+  return (
+    <div className="rounded-[32px] border border-cyan-300/40 bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-700 p-8 text-slate-950 shadow-2xl shadow-cyan-500/20">
+      <div className="flex items-start gap-3">
+        <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-cyan-300">
+          <Briefcase className="h-5 w-5" />
+        </span>
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-slate-900/80">
+            Hiring now at NSL Digital Lab
+          </p>
+          <h2 className="mt-1 text-3xl font-bold text-slate-950">{heading}</h2>
+        </div>
+      </div>
+      <p className="mt-4 max-w-2xl text-base leading-7 text-slate-900">
+        Read the live listing for location, hours, and pay, then apply from the careers page.
+        Roles are remote within India and listed with fresher-friendly experience bands.
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link
+          to="/careers"
+          className="inline-flex items-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-900"
+        >
+          Browse Open Remote Roles →
+        </Link>
+        {jobs.map((job) => (
+          <Link
+            key={job.href}
+            to={job.href}
+            className="inline-flex items-center rounded-2xl border-2 border-slate-950/20 bg-white/80 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-white"
+          >
+            {job.label}
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function CareerArticleLayout({
@@ -47,14 +110,25 @@ export default function CareerArticleLayout({
   sections,
   checklistTitle,
   checklist,
+  faqs,
+  ctaJobs,
+  alertTrack = "Data Entry",
+  alertSource,
+  datePublished,
+  dateModified,
 }: Props) {
   const pageLinks = getBlogLinks(slug);
+  const showCtas = Boolean(ctaJobs?.length);
+  const midIndex = Math.max(1, Math.ceil(sections.length / 2));
   const tocItems = [
     ...sections.map((s) => ({ id: s.id, title: s.title })),
+    ...(showCtas ? [{ id: "open-roles", title: "Open remote roles" }] : []),
     { id: "checklist", title: "Checklist" },
+    ...(faqs?.length ? [{ id: "faqs", title: "FAQs" }] : []),
   ];
 
   const articleUrl = `${SITE.url}${seo.canonical}`;
+  const sourcePage = alertSource ?? `blog/career/${slug}`;
 
   return (
     <>
@@ -64,7 +138,10 @@ export default function CareerArticleLayout({
         description={seo.description}
         url={articleUrl}
         image={image}
+        datePublished={datePublished}
+        dateModified={dateModified}
       />
+      {faqs?.length ? <FAQSchema faqs={faqs} /> : null}
 
       <Navigation />
 
@@ -123,13 +200,29 @@ export default function CareerArticleLayout({
           </div>
         </section>
 
+        {showCtas ? (
+          <div className="border-b border-white/10 bg-[#070b14]">
+            <JobAlertsBar defaultTrack={alertTrack} source={sourcePage} variant="bar" />
+          </div>
+        ) : null}
+
         <section className="container mx-auto px-6 py-20">
           <div className="grid lg:grid-cols-[1fr_320px] gap-16">
             <article className="space-y-16">
-              {sections.map((section) => (
-                <div key={section.id} id={section.id}>
-                  <h2 className="text-4xl font-bold">{section.title}</h2>
-                  <div className="mt-6 space-y-4 text-gray-300 leading-8">{section.body}</div>
+              {sections.map((section, index) => (
+                <div key={section.id}>
+                  <div id={section.id}>
+                    <h2 className="text-4xl font-bold">{section.title}</h2>
+                    <div className="mt-6 space-y-4 text-gray-300 leading-8">{section.body}</div>
+                  </div>
+                  {showCtas && index === midIndex - 1 ? (
+                    <div id="open-roles" className="mt-16">
+                      <CareerCtaBox
+                        heading="Ready to apply while this is still fresh?"
+                        jobs={ctaJobs!}
+                      />
+                    </div>
+                  ) : null}
                 </div>
               ))}
 
@@ -153,6 +246,30 @@ export default function CareerArticleLayout({
                   ))}
                 </ul>
               </div>
+
+              {faqs?.length ? (
+                <div id="faqs">
+                  <h2 className="text-4xl font-bold">Frequently asked questions</h2>
+                  <div className="mt-8 space-y-4">
+                    {faqs.map((faq) => (
+                      <div
+                        key={faq.question}
+                        className="rounded-2xl border border-white/10 bg-white/5 p-6"
+                      >
+                        <h3 className="text-xl font-semibold text-white">{faq.question}</h3>
+                        <p className="mt-3 text-gray-300 leading-8">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              {showCtas ? (
+                <CareerCtaBox
+                  heading="Take the next step with a live remote listing"
+                  jobs={ctaJobs!}
+                />
+              ) : null}
             </article>
 
             <aside className="space-y-6">
@@ -198,7 +315,7 @@ export default function CareerArticleLayout({
         </section>
 
         <div className="container mx-auto px-6 pb-12">
-          <JobAlertsBar defaultTrack="Data Entry" source={`blog/career/${slug}`} variant="card" />
+          <JobAlertsBar defaultTrack={alertTrack} source={sourcePage} variant="card" />
         </div>
       </main>
 

@@ -1142,6 +1142,156 @@ export const blogs = [
   keywords: ["data entry job scam", "is data entry job legit", "fake work from home jobs"],
   accent: "from-violet-500 to-purple-600",
   bgGlow: "bg-violet-500/20",
+},
+{
+  id: 26,
+  title: "Work-From-Home Jobs for Freshers With No Experience (2026 India Guide)",
+  slug: "work-from-home-jobs-for-freshers-india",
+  linkPath: "/blog/work-from-home-jobs-for-freshers-india",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "Realistic remote roles for freshers in India, skills to show with no experience, where to apply, and how to avoid work-from-home job scams.",
+  image:
+    "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "December 2026",
+  featured: true,
+  seoTitle: "Work-From-Home Jobs for Freshers With No Experience (2026 India Guide)",
+  seoDescription:
+    "A practical 2026 guide to work-from-home jobs for freshers in India with no experience: realistic roles, skills to show, where to apply, and how to avoid job scams.",
+  keywords: [
+    "work from home jobs for freshers",
+    "remote jobs for freshers India",
+    "online jobs with no experience",
+  ],
+  accent: "from-cyan-500 to-blue-600",
+  bgGlow: "bg-cyan-500/20",
+},
+{
+  id: 27,
+  title: "How to Get a Remote Digital Marketing Job as a Fresher",
+  slug: "how-to-get-remote-digital-marketing-job-fresher",
+  linkPath: "/blog/how-to-get-remote-digital-marketing-job-fresher",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "A fresher plan for remote digital marketing jobs: skills, a sample campaign pack, interview prep, and how to apply to live roles.",
+  image:
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "December 2026",
+  featured: true,
+  seoTitle: "How to Get a Remote Digital Marketing Job as a Fresher",
+  seoDescription:
+    "A fresher-friendly plan to get a remote digital marketing job: skills to practise, a sample campaign pack, interview prep, and how to apply to live remote roles.",
+  keywords: [
+    "remote digital marketing job fresher",
+    "digital marketing jobs for freshers",
+    "work from home marketing jobs",
+  ],
+  accent: "from-emerald-500 to-green-600",
+  bgGlow: "bg-emerald-500/20",
+},
+{
+  id: 28,
+  title: "Free ATS Resume Format for Remote & Fresher Jobs (With Checklist)",
+  slug: "ats-resume-format-for-remote-fresher-jobs",
+  linkPath: "/blog/ats-resume-format-for-remote-fresher-jobs",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "A free ATS resume format for remote and fresher jobs, with section order, keywords, file type, and a pre-apply checklist.",
+  image:
+    "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1200&auto=format&fit=crop",
+  readTime: "10 min read",
+  date: "December 2026",
+  featured: false,
+  seoTitle: "Free ATS Resume Format for Remote & Fresher Jobs (With Checklist)",
+  seoDescription:
+    "A free ATS resume format for remote and fresher jobs: section order, keywords, file type, mistakes to avoid, and a checklist you can use before you apply.",
+  keywords: [
+    "ATS resume format",
+    "ATS resume for freshers",
+    "remote job resume",
+  ],
+  accent: "from-violet-500 to-purple-600",
+  bgGlow: "bg-violet-500/20",
+},
+{
+  id: 29,
+  title: "Frontend & Web Developer Interview Questions for Freshers (2026)",
+  slug: "frontend-web-developer-interview-questions-freshers",
+  linkPath: "/blog/frontend-web-developer-interview-questions-freshers",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "Fresher frontend interview questions with plain-language answers on HTML, CSS, JavaScript, React, Git, and take-home tasks.",
+  image:
+    "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop",
+  readTime: "12 min read",
+  date: "December 2026",
+  featured: false,
+  seoTitle: "Frontend & Web Developer Interview Questions for Freshers (2026)",
+  seoDescription:
+    "Fresher frontend and web developer interview questions for 2026, with plain-language answers on HTML, CSS, JavaScript, React, Git, and remote take-home tasks.",
+  keywords: [
+    "frontend interview questions for freshers",
+    "web developer interview questions",
+    "React interview questions fresher",
+  ],
+  accent: "from-cyan-500 to-blue-600",
+  bgGlow: "bg-cyan-500/20",
+},
+{
+  id: 30,
+  title: "How to Find Remote Internships in India and Get Shortlisted Fast",
+  slug: "remote-internships-india-how-to-get-shortlisted",
+  linkPath: "/blog/remote-internships-india-how-to-get-shortlisted",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "Where to find genuine remote internships in India, what to send, how to follow up, and how to avoid fee-based traps.",
+  image:
+    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "December 2026",
+  featured: false,
+  seoTitle: "How to Find Remote Internships in India and Get Shortlisted Fast",
+  seoDescription:
+    "Find genuine remote internships in India and get shortlisted faster: where to search, what to send, how to follow up, and how to avoid unpaid-fee traps.",
+  keywords: [
+    "remote internships India",
+    "online internship for students",
+    "work from home internship",
+  ],
+  accent: "from-amber-500 to-orange-600",
+  bgGlow: "bg-amber-500/20",
+},
+{
+  id: 31,
+  title: "Top Remote Skills You Can Learn in 30 Days to Land an Online Job",
+  slug: "high-demand-remote-skills-30-days",
+  linkPath: "/blog/high-demand-remote-skills-30-days",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "A 30-day plan for remote skills employers hire for, with weekly samples in writing, spreadsheets, SEO, design, and frontend.",
+  image:
+    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "December 2026",
+  featured: false,
+  seoTitle: "Top Remote Skills You Can Learn in 30 Days to Land an Online Job",
+  seoDescription:
+    "A 30-day plan for high-demand remote skills: writing, spreadsheets, SEO, Canva, React basics, and AI-assisted workflows, with weekly outputs you can show employers.",
+  keywords: [
+    "remote skills to learn",
+    "online job skills 30 days",
+    "high demand work from home skills",
+  ],
+  accent: "from-fuchsia-500 to-pink-600",
+  bgGlow: "bg-fuchsia-500/20",
 }
 ];
 

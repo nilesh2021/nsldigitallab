@@ -21,6 +21,7 @@ export const blogInternalLinks: Record<string, BlogLinkSet> = {
       { href: "/blog/career/data-entry-skills-for-beginners", label: "Data entry skills for beginners" },
       { href: "/blog/career/how-to-check-if-remote-data-entry-job-is-legit", label: "Check if a data entry job is legit" },
       { href: "/careers/data-entry-jobs-remote", label: "Remote data entry role (digital products)" },
+      { href: "/blog/work-from-home-jobs-for-freshers-india", label: "Work-from-home jobs for freshers" },
     ],
     service: { href: "/careers", label: "Careers at NSL Digital Lab" },
   },
@@ -36,8 +37,84 @@ export const blogInternalLinks: Record<string, BlogLinkSet> = {
     related: [
       { href: "/blog/career/how-to-get-remote-data-entry-jobs-in-india", label: "Get remote data entry jobs in India" },
       { href: "/blog/career/data-entry-skills-for-beginners", label: "Data entry skills for beginners" },
+      { href: "/blog/work-from-home-jobs-for-freshers-india", label: "Work-from-home jobs for freshers" },
     ],
     service: { href: "/careers", label: "Careers at NSL Digital Lab" },
+  },
+
+  // —— Career cluster (high-intent fresher / remote guides) ——
+  "work-from-home-jobs-for-freshers-india": {
+    related: [
+      { href: "/blog/how-to-get-remote-digital-marketing-job-fresher", label: "Remote digital marketing job as a fresher" },
+      { href: "/blog/ats-resume-format-for-remote-fresher-jobs", label: "ATS resume format for remote fresher jobs" },
+      { href: "/blog/remote-internships-india-how-to-get-shortlisted", label: "Remote internships in India" },
+      { href: "/blog/high-demand-remote-skills-30-days", label: "Remote skills you can learn in 30 days" },
+      { href: "/careers", label: "Browse open remote roles" },
+      { href: "/resources/career", label: "Career resources hub" },
+    ],
+    service: { href: "/careers", label: "Careers at NSL Digital Lab" },
+    learn: { href: "/resources/career", label: "Free career resources" },
+  },
+  "how-to-get-remote-digital-marketing-job-fresher": {
+    related: [
+      { href: "/blog/work-from-home-jobs-for-freshers-india", label: "Work-from-home jobs for freshers" },
+      { href: "/blog/ats-resume-format-for-remote-fresher-jobs", label: "ATS resume format for remote fresher jobs" },
+      { href: "/blog/high-demand-remote-skills-30-days", label: "Remote skills you can learn in 30 days" },
+      { href: "/blog/remote-internships-india-how-to-get-shortlisted", label: "Remote internships in India" },
+      { href: "/careers", label: "Browse open remote roles" },
+      { href: "/resources/career", label: "Career resources hub" },
+    ],
+    service: { href: "/careers", label: "Careers at NSL Digital Lab" },
+    learn: { href: "/resources/career", label: "Free career resources" },
+  },
+  "ats-resume-format-for-remote-fresher-jobs": {
+    related: [
+      { href: "/blog/work-from-home-jobs-for-freshers-india", label: "Work-from-home jobs for freshers" },
+      { href: "/blog/how-to-get-remote-digital-marketing-job-fresher", label: "Remote digital marketing job as a fresher" },
+      { href: "/blog/frontend-web-developer-interview-questions-freshers", label: "Frontend interview questions for freshers" },
+      { href: "/blog/remote-internships-india-how-to-get-shortlisted", label: "Remote internships in India" },
+      { href: "/careers", label: "Browse open remote roles" },
+      { href: "/resources/career", label: "Career resources hub" },
+    ],
+    service: { href: "/careers", label: "Careers at NSL Digital Lab" },
+    learn: { href: "/resources/career/free-ats-resume-checklist", label: "Free ATS resume checklist" },
+  },
+  "frontend-web-developer-interview-questions-freshers": {
+    related: [
+      { href: "/blog/ats-resume-format-for-remote-fresher-jobs", label: "ATS resume format for remote fresher jobs" },
+      { href: "/blog/high-demand-remote-skills-30-days", label: "Remote skills you can learn in 30 days" },
+      { href: "/blog/work-from-home-jobs-for-freshers-india", label: "Work-from-home jobs for freshers" },
+      { href: "/blog/remote-internships-india-how-to-get-shortlisted", label: "Remote internships in India" },
+      { href: "/careers", label: "Browse open remote roles" },
+      { href: "/resources/career", label: "Career resources hub" },
+    ],
+    service: { href: "/careers/junior-react-developer-job", label: "Junior React Developer role" },
+    learn: { href: "/resources/react-interview-questions", label: "React interview questions" },
+  },
+  "remote-internships-india-how-to-get-shortlisted": {
+    related: [
+      { href: "/blog/work-from-home-jobs-for-freshers-india", label: "Work-from-home jobs for freshers" },
+      { href: "/blog/how-to-get-remote-digital-marketing-job-fresher", label: "Remote digital marketing job as a fresher" },
+      { href: "/blog/ats-resume-format-for-remote-fresher-jobs", label: "ATS resume format for remote fresher jobs" },
+      { href: "/blog/frontend-web-developer-interview-questions-freshers", label: "Frontend interview questions for freshers" },
+      { href: "/careers", label: "Browse open remote roles" },
+      { href: "/resources/career", label: "Career resources hub" },
+    ],
+    service: { href: "/careers", label: "Careers at NSL Digital Lab" },
+    learn: { href: "/resources/career", label: "Free career resources" },
+  },
+  "high-demand-remote-skills-30-days": {
+    related: [
+      { href: "/blog/work-from-home-jobs-for-freshers-india", label: "Work-from-home jobs for freshers" },
+      { href: "/blog/how-to-get-remote-digital-marketing-job-fresher", label: "Remote digital marketing job as a fresher" },
+      { href: "/blog/ats-resume-format-for-remote-fresher-jobs", label: "ATS resume format for remote fresher jobs" },
+      { href: "/blog/frontend-web-developer-interview-questions-freshers", label: "Frontend interview questions for freshers" },
+      { href: "/blog/remote-internships-india-how-to-get-shortlisted", label: "Remote internships in India" },
+      { href: "/careers", label: "Browse open remote roles" },
+      { href: "/resources/career", label: "Career resources hub" },
+    ],
+    service: { href: "/careers", label: "Careers at NSL Digital Lab" },
+    learn: { href: "/resources/career", label: "Free career resources" },
   },
 
   // —— SEO cluster (pillar: what-is-seo) ——
