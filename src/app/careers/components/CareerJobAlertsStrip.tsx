@@ -6,6 +6,7 @@ export default function CareerJobAlertsStrip({ slug }: { slug: string }) {
     <JobAlertsBar
       defaultTrack={marketingRoleForJobSlug(slug)}
       source={`careers/${slug}`}
+      youtubeLocation="career_alerts_strip"
     />
   );
 }

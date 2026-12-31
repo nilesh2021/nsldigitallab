@@ -89,6 +89,25 @@ function markAlertSent(id: string): void {
   }
 }
 
+export type YoutubeSubscribeLocation =
+  | "thank_you"
+  | "job_alerts_bar"
+  | "career_alerts_bar"
+  | "career_alerts_strip";
+
+export const YOUTUBE_SUBSCRIBE_URL =
+  "https://www.youtube.com/@NSLDigitalLab?sub_confirmation=1";
+
+/** Fire when a YouTube subscribe CTA is clicked. Never blocks navigation. */
+export function trackYoutubeSubscribeClick(location: YoutubeSubscribeLocation): void {
+  const pagePath =
+    typeof window !== "undefined" ? window.location.pathname : undefined;
+  trackEvent("youtube_subscribe_click", {
+    location,
+    page_path: pagePath,
+  });
+}
+
 /** Confirmed job-alerts signups only; mirrors job application generate_lead rules. */
 export function trackJobAlertsLead(
   result: { status: string; id?: string },

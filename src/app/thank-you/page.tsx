@@ -1,28 +1,16 @@
-import { CheckCircle2, ArrowRight, Linkedin, Instagram, FileText, Briefcase } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
+import { CheckCircle2, ArrowRight, Linkedin, Instagram, Briefcase, Youtube, X } from "lucide-react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import SEO from "../../seo/SEO";
+import {
+  trackYoutubeSubscribeClick,
+  YOUTUBE_SUBSCRIBE_URL,
+} from "../../utils/analytics";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/nsldigitallab/";
 const INSTAGRAM_URL = "https://www.instagram.com/nsldigitallab";
-
-const TOP_CAREER_RESOURCES = [
-  {
-    title: "Free ATS resume template (freshers 2026)",
-    description: "Word + PDF pack formatted for applicant tracking systems.",
-    href: "/resources/free-ats-resume-template-freshers-2026",
-  },
-  {
-    title: "Job application tracker",
-    description: "Spreadsheet to track roles, status, and follow-ups.",
-    href: "/resources/free-job-application-tracker",
-  },
-  {
-    title: "ChatGPT prompts for job seekers",
-    description: "AI prompts for resumes, cover letters, and interviews.",
-    href: "/resources/free-chatgpt-prompts-job-seekers-2026",
-  },
-];
+const RESOURCE_LINKS_ID = "career-free-resources";
 
 const MORE_RESOURCES = [
   { title: "SEO interview questions", href: "/resources/seo-interview-questions" },
@@ -34,9 +22,11 @@ const MORE_RESOURCES = [
 
 export default function ThankYouPage() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const type = params.get("type");
 
   const isJobSeeker = type === "career" || type === "newsletter";
+  const showYoutubeCard = type === "newsletter" || type === "career";
 
   const content = {
     career: {
@@ -44,9 +34,9 @@ export default function ThankYouPage() {
       description: "We'll review your application and email you if there's a match.",
     },
     newsletter: {
-      title: "You're on the list!",
+      title: "You're on the list! 🎉",
       description:
-        "Check your inbox for weekly remote & fresher job alerts. Your free resource links are below.",
+        "Check your inbox. Your welcome email from hello@nsldigitallab.com is on its way with remote & fresher job alerts.",
     },
     contact: {
       title: "Thank you!",
@@ -61,6 +51,37 @@ export default function ThankYouPage() {
   };
 
   const page = content[type as keyof typeof content] || content.contact;
+  const closeFallback = isJobSeeker ? "/careers" : "/";
+
+  const closeThankYou = () => {
+    const historyIndex = window.history.state?.idx;
+    if (typeof historyIndex === "number" && historyIndex > 0) {
+      navigate(-1);
+      return;
+    }
+    navigate(closeFallback);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const historyIndex = window.history.state?.idx;
+      if (typeof historyIndex === "number" && historyIndex > 0) {
+        navigate(-1);
+        return;
+      }
+      navigate(closeFallback);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [closeFallback, navigate]);
+
+  const scrollToResources = () => {
+    document.getElementById(RESOURCE_LINKS_ID)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   return (
     <>
@@ -73,19 +94,20 @@ export default function ThankYouPage() {
 
       <main className="min-h-screen bg-[#050816] px-6 py-16">
         <div className="mx-auto w-full max-w-3xl">
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-xl sm:p-10">
+          <div className="relative rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-xl sm:p-10">
+            <button
+              type="button"
+              onClick={closeThankYou}
+              aria-label="Close thank you"
+              className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-300 transition hover:bg-white/10 hover:text-white sm:right-4 sm:top-4"
+            >
+              <X className="h-5 w-5" />
+            </button>
             <CheckCircle2 className="mx-auto h-14 w-14 text-green-400" />
             <h1 className="mt-6 text-3xl font-bold text-white sm:text-4xl">{page.title}</h1>
             <p className="mt-3 text-base text-slate-300">{page.description}</p>
 
-            {isJobSeeker ? (
-              <div className="mt-10 text-left">
-                <p className="text-center text-sm font-semibold uppercase tracking-wide text-cyan-300/90">
-                  Free career toolkit
-                </p>
-                <CareerResourceCards />
-              </div>
-            ) : null}
+            {showYoutubeCard ? <YoutubeSubscribeCard onMaybeLater={scrollToResources} /> : null}
 
             <Link
               to="/careers"
@@ -119,8 +141,9 @@ export default function ThankYouPage() {
 
             {isJobSeeker ? (
               <Link
+                id={RESOURCE_LINKS_ID}
                 to="/resources/career"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
+                className="mt-8 inline-flex scroll-mt-24 items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
               >
                 Explore all career resources
                 <ArrowRight size={18} />
@@ -153,22 +176,34 @@ export default function ThankYouPage() {
   );
 }
 
-function CareerResourceCards() {
+function YoutubeSubscribeCard({ onMaybeLater }: { onMaybeLater: () => void }) {
   return (
-    <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-      {TOP_CAREER_RESOURCES.map((item) => (
-        <li key={item.href}>
-          <Link
-            to={item.href}
-            className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-cyan-400/40 hover:bg-white/[0.06]"
-          >
-            <FileText className="h-5 w-5 text-cyan-400" />
-            <span className="mt-3 text-sm font-semibold text-white">{item.title}</span>
-            <span className="mt-1 text-xs leading-relaxed text-slate-400">{item.description}</span>
-            <span className="mt-3 text-xs font-medium text-cyan-300">Open resource →</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 text-center sm:p-7">
+      <Youtube className="mx-auto h-8 w-8 text-red-500" aria-hidden="true" />
+      <h2 className="mt-3 text-lg font-semibold text-white sm:text-xl">
+        One more step: join us on YouTube
+      </h2>
+      <p className="mt-2 text-sm leading-6 text-slate-300">
+        Free tutorials on UI/UX, SEO, digital marketing and remote job tips. New videos every week.
+      </p>
+      <a
+        href={YOUTUBE_SUBSCRIBE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackYoutubeSubscribeClick("thank_you")}
+        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-700 sm:w-auto"
+      >
+        ▶ Subscribe on YouTube
+      </a>
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={onMaybeLater}
+          className="text-sm text-slate-400 underline-offset-2 transition hover:text-white hover:underline"
+        >
+          Maybe later
+        </button>
+      </div>
+    </div>
   );
 }

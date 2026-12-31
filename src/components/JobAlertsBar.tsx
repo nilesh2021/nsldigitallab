@@ -3,7 +3,8 @@ import { Bell, Loader2 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { subscribeJobAlerts } from "../services/leadSubscribe";
-import { trackJobAlertsLead } from "../utils/analytics";
+import { trackJobAlertsLead, type YoutubeSubscribeLocation } from "../utils/analytics";
+import YoutubeSubscribeNudge from "./YoutubeSubscribeNudge";
 
 export const JOB_ALERT_ROLE_OPTIONS = [
   { value: "Video / Creative", label: "Video / Creative" },
@@ -26,6 +27,8 @@ type Props = {
   variant?: "bar" | "card";
   /** Add top offset so the bar sits below the fixed site header. */
   belowHeader?: boolean;
+  /** GA4 location for the YouTube subscribe nudge. */
+  youtubeLocation?: YoutubeSubscribeLocation;
 };
 
 export default function JobAlertsBar({
@@ -33,6 +36,7 @@ export default function JobAlertsBar({
   source,
   variant = "bar",
   belowHeader = false,
+  youtubeLocation = "job_alerts_bar",
 }: Props) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -106,42 +110,45 @@ export default function JobAlertsBar({
           </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="flex w-full flex-col gap-2 sm:max-w-xl sm:flex-row sm:items-center"
-        >
-          <select
-            value={interest}
-            onChange={(e) => setInterest(e.target.value)}
-            className="rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400/50"
-            aria-label="Role interest"
+        <div className="flex w-full flex-col gap-2 sm:max-w-xl">
+          <form
+            onSubmit={handleSubmit}
+            className="flex w-full flex-col gap-2 sm:flex-row sm:items-center"
           >
-            {JOB_ALERT_ROLE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-slate-900 text-white">
-                {opt.label}
-              </option>
-            ))}
-          </select>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (error) setError("");
-            }}
-            placeholder="you@example.com"
-            className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none focus:border-cyan-400/50"
-            required
-          />
-          <button
-            type="submit"
-            disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-70"
-          >
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}
-          </button>
-        </form>
-        {error ? <p className="w-full text-sm text-red-300">{error}</p> : null}
+            <select
+              value={interest}
+              onChange={(e) => setInterest(e.target.value)}
+              className="rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400/50"
+              aria-label="Role interest"
+            >
+              {JOB_ALERT_ROLE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value} className="bg-slate-900 text-white">
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError("");
+              }}
+              placeholder="you@example.com"
+              className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none focus:border-cyan-400/50"
+              required
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-70"
+            >
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}
+            </button>
+          </form>
+          {error ? <p className="w-full text-sm text-red-300">{error}</p> : null}
+          <YoutubeSubscribeNudge location={youtubeLocation} />
+        </div>
       </div>
     </section>
   );
