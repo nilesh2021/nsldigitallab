@@ -93,7 +93,12 @@ export type YoutubeSubscribeLocation =
   | "thank_you"
   | "job_alerts_bar"
   | "career_alerts_bar"
-  | "career_alerts_strip";
+  | "career_alerts_strip"
+  | "blog_mid"
+  | "blog_end"
+  | "job_page"
+  | "career_thank_you"
+  | "footer";
 
 export const YOUTUBE_SUBSCRIBE_URL =
   "https://www.youtube.com/@NSLDigitalLab?sub_confirmation=1";

@@ -10,15 +10,6 @@ import {
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/nsldigitallab/";
 const INSTAGRAM_URL = "https://www.instagram.com/nsldigitallab";
-const RESOURCE_LINKS_ID = "career-free-resources";
-
-const MORE_RESOURCES = [
-  { title: "SEO interview questions", href: "/resources/seo-interview-questions" },
-  {
-    title: "Digital marketing interview questions",
-    href: "/resources/digital-marketing-interview-questions",
-  },
-];
 
 export default function ThankYouPage() {
   const [params] = useSearchParams();
@@ -34,7 +25,7 @@ export default function ThankYouPage() {
       description: "We'll review your application and email you if there's a match.",
     },
     newsletter: {
-      title: "You're on the list! 🎉",
+      title: "You're on the list!",
       description:
         "Check your inbox. Your welcome email from hello@nsldigitallab.com is on its way with remote & fresher job alerts.",
     },
@@ -76,13 +67,6 @@ export default function ThankYouPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [closeFallback, navigate]);
 
-  const scrollToResources = () => {
-    document.getElementById(RESOURCE_LINKS_ID)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
   return (
     <>
       <SEO
@@ -107,83 +91,64 @@ export default function ThankYouPage() {
             <h1 className="mt-6 text-3xl font-bold text-white sm:text-4xl">{page.title}</h1>
             <p className="mt-3 text-base text-slate-300">{page.description}</p>
 
-            {showYoutubeCard ? <YoutubeSubscribeCard onMaybeLater={scrollToResources} /> : null}
-
-            <Link
-              to="/careers"
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:opacity-95 sm:w-auto"
-            >
-              <Briefcase className="h-4 w-4" />
-              Browse open remote roles
-            </Link>
-
-            <p className="mt-10 text-sm text-slate-400">Follow NSL Digital Lab</p>
-            <div className="mt-3 flex flex-col justify-center gap-3 sm:flex-row">
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A66C2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0c75dc]"
-              >
-                <Linkedin className="h-4 w-4" />
-                LinkedIn
-              </a>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-              >
-                <Instagram className="h-4 w-4" />
-                Instagram
-              </a>
-            </div>
-
-            {isJobSeeker ? (
-              <Link
-                id={RESOURCE_LINKS_ID}
-                to="/resources/career"
-                className="mt-8 inline-flex scroll-mt-24 items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
-              >
-                Explore all career resources
-                <ArrowRight size={18} />
-              </Link>
+            {showYoutubeCard ? (
+              <YoutubeSubscribeCard />
             ) : (
-              <Link
-                to="/"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
-              >
-                Back to home
-                <ArrowRight size={18} />
-              </Link>
+              <>
+                <Link
+                  to="/careers"
+                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:opacity-95 sm:w-auto"
+                >
+                  <Briefcase className="h-4 w-4" />
+                  Browse open remote roles
+                </Link>
+
+                <p className="mt-10 text-sm text-slate-400">Follow NSL Digital Lab</p>
+                <div className="mt-3 flex flex-col justify-center gap-3 sm:flex-row">
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A66C2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0c75dc]"
+                  >
+                    <Linkedin className="h-4 w-4" />
+                    LinkedIn
+                  </a>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+                  >
+                    <Instagram className="h-4 w-4" />
+                    Instagram
+                  </a>
+                </div>
+
+                <Link
+                  to="/"
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
+                >
+                  Back to home
+                  <ArrowRight size={18} />
+                </Link>
+              </>
             )}
           </div>
-
-          {isJobSeeker ? (
-            <ul className="mt-6 flex flex-wrap justify-center gap-4 text-sm text-slate-500">
-              {MORE_RESOURCES.map((item) => (
-                <li key={item.href}>
-                  <Link to={item.href} className="hover:text-cyan-300">
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
       </main>
     </>
   );
 }
 
-function YoutubeSubscribeCard({ onMaybeLater }: { onMaybeLater: () => void }) {
+function YoutubeSubscribeCard() {
   return (
-    <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 text-center sm:p-7">
-      <Youtube className="mx-auto h-8 w-8 text-red-500" aria-hidden="true" />
-      <h2 className="mt-3 text-lg font-semibold text-white sm:text-xl">
+    <div className="mx-auto mt-10 w-full max-w-xl rounded-3xl border border-white/10 bg-white/5 p-7 text-center sm:p-9">
+      <Youtube className="mx-auto h-10 w-10 text-red-500" aria-hidden="true" />
+      <h2 className="mt-4 text-xl font-semibold text-white sm:text-2xl">
         One more step: join us on YouTube
       </h2>
-      <p className="mt-2 text-sm leading-6 text-slate-300">
+      <p className="mt-3 text-sm leading-6 text-slate-300 sm:text-base">
         Free tutorials on UI/UX, SEO, digital marketing and remote job tips. New videos every week.
       </p>
       <a
@@ -191,19 +156,18 @@ function YoutubeSubscribeCard({ onMaybeLater }: { onMaybeLater: () => void }) {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackYoutubeSubscribeClick("thank_you")}
-        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-700 sm:w-auto"
+        className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-red-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-red-700 sm:w-auto sm:text-base"
       >
         ▶ Subscribe on YouTube
       </a>
-      <div className="mt-3">
-        <button
-          type="button"
-          onClick={onMaybeLater}
-          className="text-sm text-slate-400 underline-offset-2 transition hover:text-white hover:underline"
+      <p className="mt-5">
+        <Link
+          to="/careers"
+          className="text-sm text-slate-500 underline-offset-2 transition hover:text-slate-300 hover:underline"
         >
-          Maybe later
-        </button>
-      </div>
+          Maybe later, browse open remote roles
+        </Link>
+      </p>
     </div>
   );
 }

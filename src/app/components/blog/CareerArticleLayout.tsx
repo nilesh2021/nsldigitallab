@@ -6,6 +6,7 @@ import Navigation from "../Navigation";
 import Footer from "../Footer";
 import RelatedArticles from "./RelatedArticles";
 import JobAlertsBar from "../../../components/JobAlertsBar";
+import YoutubeSubscribeCard from "../../../components/YoutubeSubscribeCard";
 import SEO from "../../../seo/SEO";
 import ArticleSchema from "../../../seo/schemas/ArticleSchema";
 import FAQSchema from "../../../seo/schemas/FAQSchema";
@@ -215,6 +216,11 @@ export default function CareerArticleLayout({
                     <h2 className="text-4xl font-bold">{section.title}</h2>
                     <div className="mt-6 space-y-4 text-gray-300 leading-8">{section.body}</div>
                   </div>
+                  {index === 1 ? (
+                    <div className="mt-10">
+                      <YoutubeSubscribeCard compact location="blog_mid" />
+                    </div>
+                  ) : null}
                   {showCtas && index === midIndex - 1 ? (
                     <div id="open-roles" className="mt-16">
                       <CareerCtaBox
@@ -225,6 +231,9 @@ export default function CareerArticleLayout({
                   ) : null}
                 </div>
               ))}
+              {sections.length < 2 ? (
+                <YoutubeSubscribeCard compact location="blog_mid" />
+              ) : null}
 
               <div
                 id="checklist"
@@ -270,6 +279,11 @@ export default function CareerArticleLayout({
                   jobs={ctaJobs!}
                 />
               ) : null}
+
+              <YoutubeSubscribeCard
+                location="blog_end"
+                heading="Prepare faster with our free videos"
+              />
             </article>
 
             <aside className="space-y-6">

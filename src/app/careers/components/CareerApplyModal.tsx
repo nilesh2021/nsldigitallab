@@ -1,12 +1,15 @@
 import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+import YoutubeSubscribeCard from "../../../components/YoutubeSubscribeCard";
+
 type CareerApplyModalProps = {
   open: boolean;
   onClose: () => void;
   title: string;
   description?: string;
   children: ReactNode;
+  showYoutubeCard?: boolean;
 };
 
 export default function CareerApplyModal({
@@ -15,6 +18,7 @@ export default function CareerApplyModal({
   title,
   description,
   children,
+  showYoutubeCard = true,
 }: CareerApplyModalProps) {
   useEffect(() => {
     if (!open) return;
@@ -67,7 +71,18 @@ export default function CareerApplyModal({
               {description}
             </p>
           ) : null}
-          <div className="mt-4">{children}</div>
+          <div className="mt-4">
+            {showYoutubeCard ? (
+              <div className="mb-4">
+                <YoutubeSubscribeCard
+                  compact
+                  location="job_page"
+                  text="Want to stand out? Watch our free interview prep videos."
+                />
+              </div>
+            ) : null}
+            {children}
+          </div>
         </div>
       </div>
     </div>,

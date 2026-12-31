@@ -1,7 +1,13 @@
 import { useEffect } from "react";
-import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Mail, Youtube } from "lucide-react";
 
 import { INSTAGRAM_URL, LINKEDIN_COMPANY_URL } from "../../data/social";
+import {
+  trackYoutubeSubscribeClick,
+  YOUTUBE_SUBSCRIBE_URL,
+} from "../../utils/analytics";
+
+const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@NSLDigitalLab";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import logo from "../../assets/images/Nsl-digital-lab.png";
@@ -178,6 +184,16 @@ export default function Footer() {
 
             <div className="mt-2.5 flex items-center gap-1.5">
               <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="NSL Digital Lab on YouTube"
+                onClick={() => trackYoutubeSubscribeClick("footer")}
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-slate-300 transition-all duration-200 hover:border-red-400/40 hover:bg-red-500/15 hover:text-white"
+              >
+                <Youtube className="h-3.5 w-3.5" />
+              </a>
+              <a
                 href={LINKEDIN_COMPANY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -196,6 +212,15 @@ export default function Footer() {
                 <Instagram className="h-3.5 w-3.5" />
               </a>
             </div>
+            <a
+              href={YOUTUBE_SUBSCRIBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackYoutubeSubscribeClick("footer")}
+              className="mt-2 inline-flex text-[12px] font-semibold text-red-400 transition hover:text-red-300"
+            >
+              Subscribe on YouTube
+            </a>
           </div>
 
           {columns.map((column) => (

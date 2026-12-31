@@ -21,6 +21,7 @@ import {
   validateOptionalResumeUrl,
 } from "../utils/applyValidation";
 import CareerApplyFormError from "../components/CareerApplyFormError";
+import YoutubeSubscribeCard from "../../../components/YoutubeSubscribeCard";
 
 const faqs = JOB.faqItems ?? [];
 
@@ -367,6 +368,13 @@ export default function DigitalMarketingExecutiveJob() {
                     Complete the form below. Use this form only for the remote
                     Digital Marketing Executive role.
                   </p>
+                  <div className="mt-4">
+                    <YoutubeSubscribeCard
+                      compact
+                      location="job_page"
+                      text="Want to stand out? Watch our free interview prep videos."
+                    />
+                  </div>
                   <form onSubmit={handleSubmit} className="mt-4 space-y-5">
                     <div>
                       <label

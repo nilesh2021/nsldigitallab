@@ -322,6 +322,7 @@ export default function DataEntryJobsRemote() {
         onClose={closeApplyModal}
         title="Apply for Digital Products Data Entry"
         description="Complete the form below. Use this form only for the digital products catalog role."
+        showYoutubeCard={!submitted}
       >
         {submitted ? (
           <CareerApplySuccess />

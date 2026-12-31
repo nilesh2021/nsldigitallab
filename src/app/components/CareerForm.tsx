@@ -15,6 +15,7 @@ import { resolveCareerApplicationFields } from "../careers/data/jobs";
 import { submitCareerApplication } from "../../services/career";
 import { trackJobApplication } from "../../utils/analytics";
 import CareerMarketingOptIn from "../careers/components/CareerMarketingOptIn";
+import YoutubeSubscribeCard from "../../components/YoutubeSubscribeCard";
 
 const VIDEO_FREELANCER_SLUG = "video-creator-freelancer-job";
 const URL_PATTERN = /^https?:\/\/\S+$/i;
@@ -105,7 +106,13 @@ export default function CareerForm({ jobTitle }: Props) {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a1220]/85 shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-sm">
+    <div className="space-y-4">
+      <YoutubeSubscribeCard
+        compact
+        location="job_page"
+        text="Want to stand out? Watch our free interview prep videos."
+      />
+      <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a1220]/85 shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-sm">
       <div className="h-px w-full bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent" />
 
       <div className="border-b border-white/[0.06] px-5 py-5 sm:px-6">
@@ -289,6 +296,7 @@ export default function CareerForm({ jobTitle }: Props) {
           Your details are used only to process this application.
         </p>
       </form>
+    </div>
     </div>
   );
 }

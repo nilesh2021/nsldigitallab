@@ -271,6 +271,7 @@ export default function CareerFreelancerJobPage({ slug }: Props) {
         onClose={closeApplyModal}
         title={detail.applyModalTitle}
         description={detail.applyModalDescription}
+        showYoutubeCard={!submitted}
       >
         {submitted ? (
           <CareerApplySuccess />

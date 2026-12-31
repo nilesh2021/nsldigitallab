@@ -356,6 +356,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 onClose={closeApplyModal}
                 title="Apply for Content Writer Job"
                 description="Fill out the form below and our team will review your application."
+                showYoutubeCard={!submitted}
             >
                 {submitted ? (
                     <CareerApplySuccess />

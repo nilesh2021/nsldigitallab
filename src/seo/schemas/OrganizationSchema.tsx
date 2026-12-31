@@ -21,7 +21,8 @@ export default function OrganizationSchema() {
       "https://www.facebook.com/nsldigitallab",
       "https://www.instagram.com/nsldigitallab",
       "https://x.com/nsldigitallab",
-      "https://github.com/nilesh2021/nsldigitallab"
+      "https://github.com/nilesh2021/nsldigitallab",
+      "https://www.youtube.com/@NSLDigitalLab"
     ]
   };
 

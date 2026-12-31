@@ -19,6 +19,7 @@ import {
   validateOptionalResumeUrl,
 } from "../utils/applyValidation";
 import CareerApplyFormError from "../components/CareerApplyFormError";
+import YoutubeSubscribeCard from "../../../components/YoutubeSubscribeCard";
 export default function UiuxDesignerJob() {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
@@ -444,6 +445,13 @@ A career in UI/UX Design offers opportunities in product design, web design, mob
                     Complete the form below and our team will review your application.
                   </p>
 
+                  <div className="mt-4">
+                    <YoutubeSubscribeCard
+                      compact
+                      location="job_page"
+                      text="Want to stand out? Watch our free interview prep videos."
+                    />
+                  </div>
 
                   <form onSubmit={handleSubmit} className="mt-4 space-y-5">
                     <div>
