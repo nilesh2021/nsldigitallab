@@ -22,6 +22,7 @@ import {
 } from "../utils/applyValidation";
 import CareerApplyFormError from "../components/CareerApplyFormError";
 import YoutubeSubscribeCard from "../../../components/YoutubeSubscribeCard";
+import { X } from "lucide-react";
 
 const faqs = JOB.faqItems ?? [];
 
@@ -320,7 +321,7 @@ export default function DigitalMarketingExecutiveJob() {
             aria-modal="true"
             aria-labelledby="apply-heading"
             aria-describedby="apply-description"
-            className="relative w-full max-w-xl rounded-3xl bg-white shadow-xl ring-1 ring-slate-200"
+            className="relative flex max-h-[min(90vh,720px)] w-full max-w-xl flex-col overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200"
           >
             <button
               type="button"
@@ -330,12 +331,12 @@ export default function DigitalMarketingExecutiveJob() {
                 setShowModal(false);
               }}
               aria-label="Close application form"
-              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-200 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
-              ×
+              <X className="h-5 w-5" strokeWidth={2.5} />
             </button>
 
-            <div className="px-6 py-8 sm:px-8">
+            <div className="overflow-y-auto px-6 py-8 sm:px-8">
               {submitted ? (
                 <div className="py-10 text-center">
                   <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
@@ -357,7 +358,7 @@ export default function DigitalMarketingExecutiveJob() {
                 <>
                   <h2
                     id="apply-heading"
-                    className="text-2xl font-semibold text-slate-900"
+                    className="pr-12 text-2xl font-semibold text-slate-900"
                   >
                     Apply for Digital Marketing Executive
                   </h2>

@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 
 import YoutubeSubscribeCard from "../../../components/YoutubeSubscribeCard";
 
@@ -50,20 +51,20 @@ export default function CareerApplyModal({
         aria-modal="true"
         aria-labelledby="career-apply-title"
         aria-describedby={description ? "career-apply-description" : undefined}
-        className="relative max-h-[min(90vh,720px)] w-full max-w-xl overflow-y-auto rounded-3xl bg-white shadow-xl ring-1 ring-slate-200"
+        className="relative flex max-h-[min(90vh,720px)] w-full max-w-xl flex-col overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close application form"
-          className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+          className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-200 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          ×
+          <X className="h-5 w-5" strokeWidth={2.5} />
         </button>
 
-        <div className="px-6 py-8 sm:px-8">
-          <h2 id="career-apply-title" className="pr-10 text-2xl font-semibold text-slate-900">
+        <div className="overflow-y-auto px-6 py-8 sm:px-8">
+          <h2 id="career-apply-title" className="pr-12 text-2xl font-semibold text-slate-900">
             {title}
           </h2>
           {description ? (

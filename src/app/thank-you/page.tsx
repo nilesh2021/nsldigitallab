@@ -163,7 +163,7 @@ function YoutubeSubscribeCard() {
       <p className="mt-5">
         <Link
           to="/careers"
-          className="text-sm text-slate-500 underline-offset-2 transition hover:text-slate-300 hover:underline"
+          className="text-sm font-medium text-slate-300 underline underline-offset-4 decoration-slate-500 transition hover:text-white hover:decoration-white"
         >
           Maybe later, browse open remote roles
         </Link>
