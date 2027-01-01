@@ -9,6 +9,14 @@ body:has(.yt-landing) {
   line-height: 1.55;
 }
 
+body:has(.yt-landing-light) {
+  background:
+    radial-gradient(600px 300px at 90% -5%, rgba(8, 145, 178, 0.14), transparent 70%),
+    radial-gradient(500px 300px at 0% 30%, rgba(221, 42, 123, 0.08), transparent 70%),
+    #f4f8fb;
+  color: #0f172a;
+}
+
 body:has(.yt-landing) ins.adsbygoogle,
 body:has(.yt-landing) iframe[id^="aswift_"],
 body:has(.yt-landing) #google_esf {
@@ -17,17 +25,46 @@ body:has(.yt-landing) #google_esf {
 
 .yt-landing {
   --yt-bg: #060b14;
-  --yt-card: #0c1424;
+  --yt-card: rgba(12, 20, 36, 0.85);
   --yt-line: rgba(255, 255, 255, 0.1);
   --yt-text: #f5f7fb;
+  --yt-lead: #cbd5e1;
   --yt-muted: #a0aec4;
   --yt-cyan: #24c2f2;
+  --yt-cyan-soft: rgba(36, 194, 242, 0.35);
+  --yt-cyan-fill: rgba(36, 194, 242, 0.14);
+  --yt-cyan-wash: rgba(36, 194, 242, 0.06);
+  --yt-cyan-border: rgba(36, 194, 242, 0.45);
   --yt-red: #dc2626;
   --yt-red-hover: #b91c1c;
+  --yt-media: #0a101c;
+  --yt-fallback: linear-gradient(135deg, #0c1424, #14213d);
+  --yt-sticky: rgba(6, 11, 20, 0.92);
+  --yt-footer-link: #cbd5e1;
+  --yt-mark-bg: #000;
   min-height: 100vh;
   color: var(--yt-text);
   font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
   line-height: 1.55;
+}
+
+.yt-landing.yt-landing-light {
+  --yt-bg: #f4f8fb;
+  --yt-card: #ffffff;
+  --yt-line: rgba(15, 23, 42, 0.1);
+  --yt-text: #0f172a;
+  --yt-lead: #334155;
+  --yt-muted: #475569;
+  --yt-cyan: #0e7490;
+  --yt-cyan-soft: rgba(14, 116, 144, 0.35);
+  --yt-cyan-fill: rgba(14, 116, 144, 0.1);
+  --yt-cyan-wash: rgba(14, 116, 144, 0.06);
+  --yt-cyan-border: rgba(14, 116, 144, 0.4);
+  --yt-media: #e2e8f0;
+  --yt-fallback: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+  --yt-sticky: rgba(255, 255, 255, 0.94);
+  --yt-footer-link: #334155;
+  --yt-mark-bg: transparent;
 }
 
 .yt-landing a {
@@ -58,7 +95,7 @@ body:has(.yt-landing) #google_esf {
   border-radius: 10px;
   object-fit: contain;
   display: block;
-  background: #000;
+  background: var(--yt-mark-bg);
 }
 
 .yt-landing .brand .name {
@@ -80,7 +117,7 @@ body:has(.yt-landing) #google_esf {
   font-size: 13px;
   font-weight: 600;
   color: var(--yt-cyan);
-  border: 1px solid rgba(36, 194, 242, 0.35);
+  border: 1px solid var(--yt-cyan-soft);
   border-radius: 999px;
   padding: 4px 12px;
   margin-bottom: 14px;
@@ -102,7 +139,7 @@ body:has(.yt-landing) #google_esf {
 
 .yt-landing .lead {
   font-size: 17px;
-  color: #cbd5e1;
+  color: var(--yt-lead);
   margin: 0 0 18px;
 }
 
@@ -170,10 +207,14 @@ body:has(.yt-landing) #google_esf {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  background: rgba(12, 20, 36, 0.85);
+  background: var(--yt-card);
   border: 1px solid var(--yt-line);
   border-radius: 16px;
   padding: 12px 14px;
+}
+
+.yt-landing.yt-landing-light .benefits li {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
 .yt-landing .benefits .ic {
@@ -184,7 +225,7 @@ body:has(.yt-landing) #google_esf {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(36, 194, 242, 0.14);
+  background: var(--yt-cyan-fill);
   color: var(--yt-cyan);
 }
 
@@ -223,7 +264,7 @@ body:has(.yt-landing) #google_esf {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--yt-line);
-  background: #0a101c;
+  background: var(--yt-media);
 }
 
 .yt-landing .lite {
@@ -247,7 +288,7 @@ body:has(.yt-landing) #google_esf {
   display: flex;
   align-items: flex-end;
   padding: 16px;
-  background: linear-gradient(135deg, #0c1424, #14213d);
+  background: var(--yt-fallback);
   font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   font-size: 18px;
   font-weight: 700;
@@ -315,7 +356,7 @@ body:has(.yt-landing) #google_esf {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--yt-line);
-  background: #0a101c;
+  background: var(--yt-media);
 }
 
 .yt-landing .shorts img {
@@ -348,9 +389,9 @@ body:has(.yt-landing) #google_esf {
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
-  border: 1px solid rgba(36, 194, 242, 0.45);
+  border: 1px solid var(--yt-cyan-border);
   color: var(--yt-cyan);
-  background: rgba(36, 194, 242, 0.06);
+  background: var(--yt-cyan-wash);
 }
 
 .yt-landing footer {
@@ -368,7 +409,7 @@ body:has(.yt-landing) #google_esf {
 }
 
 .yt-landing footer a {
-  color: #cbd5e1;
+  color: var(--yt-footer-link);
 }
 
 .yt-landing .sticky {
@@ -377,7 +418,7 @@ body:has(.yt-landing) #google_esf {
   right: 0;
   bottom: 0;
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(6, 11, 20, 0.92);
+  background: var(--yt-sticky);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--yt-line);
   transform: translateY(110%);

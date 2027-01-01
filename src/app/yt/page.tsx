@@ -90,7 +90,13 @@ function SubscribeButton({
   );
 }
 
-export default function YoutubeLandingPage() {
+export default function YoutubeLandingPage({
+  theme = "dark",
+}: {
+  theme?: "dark" | "light";
+}) {
+  const isLight = theme === "light";
+  const canonical = isLight ? "/learn-yt" : "/yt";
   const [samplePlaying, setSamplePlaying] = useState(false);
   const [sampleThumbStep, setSampleThumbStep] = useState(0);
   const [stickyVisible, setStickyVisible] = useState(false);
@@ -130,11 +136,11 @@ export default function YoutubeLandingPage() {
       <SEO
         title="Learn AI, English, Career & Design Tips | NSL Digital Lab on YouTube"
         description="Short, practical videos on free AI tools, spoken English, career tips with Ananya, and Figma/UI-UX from NSL Digital Lab. Subscribe free on YouTube."
-        canonical="/yt"
+        canonical={canonical}
         robots="noindex, follow"
       />
 
-      <div className="yt-landing">
+      <div className={`yt-landing${isLight ? " yt-landing-light" : ""}`}>
         <header className="top">
           <div className="wrap">
             <a className="brand" href="/" aria-label="NSL Digital Lab home">

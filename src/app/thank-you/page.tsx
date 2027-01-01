@@ -1,15 +1,36 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, ArrowRight, Linkedin, Instagram, Briefcase, Youtube, X } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import SEO from "../../seo/SEO";
 import {
+  trackEvent,
   trackYoutubeSubscribeClick,
   YOUTUBE_SUBSCRIBE_URL,
 } from "../../utils/analytics";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/nsldigitallab/";
 const INSTAGRAM_URL = "https://www.instagram.com/nsldigitallab";
+const MAYBE_LATER_COUNT_KEY = "nsl_thank_you_maybe_later_clicks";
+
+function readMaybeLaterCount(): number {
+  try {
+    const stored = Number.parseInt(window.localStorage.getItem(MAYBE_LATER_COUNT_KEY) ?? "0", 10);
+    return Number.isFinite(stored) && stored > 0 ? stored : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function incrementMaybeLaterCount(): number {
+  const next = readMaybeLaterCount() + 1;
+  try {
+    window.localStorage.setItem(MAYBE_LATER_COUNT_KEY, String(next));
+  } catch {
+    // Keep the in-memory count even if storage is blocked.
+  }
+  return next;
+}
 
 export default function ThankYouPage() {
   const [params] = useSearchParams();
@@ -92,7 +113,7 @@ export default function ThankYouPage() {
             <p className="mt-3 text-base text-slate-300">{page.description}</p>
 
             {showYoutubeCard ? (
-              <YoutubeSubscribeCard />
+              <YoutubeSubscribeCard leadType={type} />
             ) : (
               <>
                 <Link
@@ -141,7 +162,21 @@ export default function ThankYouPage() {
   );
 }
 
-function YoutubeSubscribeCard() {
+function YoutubeSubscribeCard({ leadType }: { leadType: string | null }) {
+  const [maybeLaterClicks, setMaybeLaterClicks] = useState(0);
+
+  useEffect(() => {
+    setMaybeLaterClicks(readMaybeLaterCount());
+  }, []);
+
+  const onMaybeLaterClick = () => {
+    setMaybeLaterClicks(incrementMaybeLaterCount());
+    trackEvent("thank_you_maybe_later_click", {
+      location: "thank_you",
+      lead_type: leadType ?? "unknown",
+    });
+  };
+
   return (
     <div className="mx-auto mt-10 w-full max-w-xl rounded-3xl border border-white/10 bg-white/5 p-7 text-center sm:p-9">
       <Youtube className="mx-auto h-10 w-10 text-red-500" aria-hidden="true" />
@@ -163,10 +198,14 @@ function YoutubeSubscribeCard() {
       <p className="mt-5">
         <Link
           to="/careers"
+          onClick={onMaybeLaterClick}
           className="text-sm font-medium text-slate-300 underline underline-offset-4 decoration-slate-500 transition hover:text-white hover:decoration-white"
         >
           Maybe later, browse open remote roles
         </Link>
+      </p>
+      <p className="mt-3 text-xs text-slate-500" aria-live="polite">
+        Maybe later clicks: {maybeLaterClicks}
       </p>
     </div>
   );

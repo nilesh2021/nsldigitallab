@@ -52,5 +52,6 @@ module.exports = {
     "/careers/thank-you",
     "/contact/thank-you",
     "/yt",
+    "/learn-yt",
   ],
 };

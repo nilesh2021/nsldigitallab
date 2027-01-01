@@ -33,7 +33,7 @@ function getRoutes(dir, parentRoute = "") {
 }
 
 /** Paid / noindex pages that should prerender but stay out of the sitemap. */
-const PRERENDER_ONLY_ROUTES = ["/yt"];
+const PRERENDER_ONLY_ROUTES = ["/yt", "/learn-yt"];
 
 function getPublicRoutes() {
   let routes = [...STATIC_ROUTES, ...getRoutes(APP_DIR)];

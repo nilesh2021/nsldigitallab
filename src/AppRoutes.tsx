@@ -23,7 +23,12 @@ import policyRoutes from "./routes/policyRoutes";
 import blogRoutes from "./routes/blog";
 
 function isYtLandingPath(pathname: string) {
-  return pathname === "/yt" || pathname === "/yt/";
+  return (
+    pathname === "/yt" ||
+    pathname === "/yt/" ||
+    pathname === "/learn-yt" ||
+    pathname === "/learn-yt/"
+  );
 }
 
 export default function AppRoutes() {
@@ -49,6 +54,14 @@ export default function AppRoutes() {
         <Route path="/" element={<App />} />
         <Route path="/yt" element={<YoutubeLandingPage />} />
         <Route path="/yt/" element={<YoutubeLandingPage />} />
+        <Route
+          path="/learn-yt"
+          element={<YoutubeLandingPage theme="light" />}
+        />
+        <Route
+          path="/learn-yt/"
+          element={<YoutubeLandingPage theme="light" />}
+        />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/claude-ai" element={<ClaudeLandingPage />} />
         <Route

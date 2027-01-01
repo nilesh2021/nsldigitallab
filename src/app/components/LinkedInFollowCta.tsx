@@ -11,6 +11,8 @@ const HIDDEN_PATHS = new Set([
   "/resources/thank-you",
   "/yt",
   "/yt/",
+  "/learn-yt",
+  "/learn-yt/",
 ]);
 
 export default function LinkedInFollowCta() {
