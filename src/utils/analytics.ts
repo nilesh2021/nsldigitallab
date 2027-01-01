@@ -94,6 +94,7 @@ export type YoutubeSubscribeLocation =
   | "job_alerts_bar"
   | "career_alerts_bar"
   | "career_alerts_strip"
+  | "blog_top"
   | "blog_mid"
   | "blog_end"
   | "job_page"

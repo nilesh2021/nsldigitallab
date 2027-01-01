@@ -1292,6 +1292,129 @@ export const blogs = [
   ],
   accent: "from-fuchsia-500 to-pink-600",
   bgGlow: "bg-fuchsia-500/20",
+},
+{
+  id: 32,
+  title: "Free AI Tools for Students in 2027",
+  slug: "free-ai-tools-for-students-2027",
+  category: "ai-tools",
+  categoryLabel: "AI Tools",
+  excerpt:
+    "A free 2027 study workflow with NotebookLM, Perplexity AI, and Canva AI for notes, research, and class presentations.",
+  image:
+    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "January 2027",
+  featured: true,
+  seoTitle: "Free AI Tools for Students in 2027",
+  seoDescription:
+    "Free AI tools for students in 2027: use NotebookLM, Perplexity AI and Canva AI for notes, research and slides, plus safe study habits.",
+  keywords: [
+    "free AI tools for students 2027",
+    "NotebookLM for students",
+    "Perplexity AI for assignments",
+  ],
+  accent: "from-blue-500 to-cyan-600",
+  bgGlow: "bg-blue-500/20",
+},
+{
+  id: 33,
+  title: "Office English Phrases That Sound Professional",
+  slug: "office-english-phrases-that-sound-professional",
+  linkPath: "/blog/office-english-phrases-that-sound-professional",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "Replace revert, prepone, and do the needful with clear office English phrases for meetings, chat, and client email.",
+  image:
+    "https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "January 2027",
+  featured: true,
+  seoTitle: "Office English Phrases That Sound Professional",
+  seoDescription:
+    "Office English phrases that sound professional at work in India: replace revert, prepone and do the needful with clear meeting and email lines.",
+  keywords: [
+    "office English phrases that sound professional",
+    "professional English for office",
+    "workplace English India",
+  ],
+  accent: "from-emerald-500 to-green-600",
+  bgGlow: "bg-emerald-500/20",
+},
+{
+  id: 34,
+  title: "How to Answer Why Should We Hire You",
+  slug: "how-to-answer-why-should-we-hire-you",
+  linkPath: "/blog/how-to-answer-why-should-we-hire-you",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "A fresher formula for why should we hire you: matching skills, one proof, and the value you will add, with sample answers.",
+  image:
+    "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "January 2027",
+  featured: true,
+  seoTitle: "How to Answer Why Should We Hire You",
+  seoDescription:
+    "How to answer why should we hire you as a fresher: a skills, proof and value formula, sample answers, and mistakes to avoid in HR interviews.",
+  keywords: [
+    "how to answer why should we hire you",
+    "why should we hire you fresher",
+    "HR interview answer",
+  ],
+  accent: "from-cyan-500 to-blue-600",
+  bgGlow: "bg-cyan-500/20",
+},
+{
+  id: 35,
+  title: "Tell Me About Yourself in an IT Interview",
+  slug: "tell-me-about-yourself-it-interview",
+  linkPath: "/blog/tell-me-about-yourself-it-interview",
+  category: "career",
+  categoryLabel: "Careers",
+  excerpt:
+    "A present, past, and future formula for tell me about yourself in an IT interview, with fresher sample answers.",
+  image:
+    "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "January 2027",
+  featured: false,
+  seoTitle: "Tell Me About Yourself in an IT Interview",
+  seoDescription:
+    "Tell me about yourself in an IT interview: a present, past and future formula, fresher sample answers, and mistakes to avoid.",
+  keywords: [
+    "tell me about yourself in IT interview",
+    "tell me about yourself fresher",
+    "IT interview introduction",
+  ],
+  accent: "from-violet-500 to-purple-600",
+  bgGlow: "bg-violet-500/20",
+},
+{
+  id: 36,
+  title: "Figma Auto Layout Shortcut for Beginners",
+  slug: "figma-auto-layout-shortcut",
+  category: "ui-ux",
+  categoryLabel: "UI/UX",
+  excerpt:
+    "Use the Figma Auto Layout shortcut Shift + A to space buttons evenly, edit gap and padding, and build a cleaner product card.",
+  image:
+    "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1200&auto=format&fit=crop",
+  readTime: "11 min read",
+  date: "January 2027",
+  featured: true,
+  seoTitle: "Figma Auto Layout Shortcut for Beginners",
+  seoDescription:
+    "Figma Auto Layout shortcut Shift + A: space buttons evenly, change gap in one place, and build cleaner UI frames as a beginner.",
+  keywords: [
+    "Figma auto layout shortcut",
+    "Figma Shift A",
+    "Figma auto layout for beginners",
+  ],
+  accent: "from-amber-500 to-orange-600",
+  bgGlow: "bg-amber-500/20",
 }
 ];
 

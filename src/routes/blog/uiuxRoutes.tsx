@@ -9,6 +9,7 @@ import SaasDashboardDesignIdeasPage from "../../app/blog/ui-ux/saas-dashboard-de
 import SaasDashboardDesignGuidePage from "../../app/blog/ui-ux/saas-dashboard-design-guide/page";
 
 import HowToBecomeUiUxDesignerPage from "../../app/blog/ui-ux/how-to-become-a-ui-ux-designer/page";
+import FigmaAutoLayoutShortcutPage from "../../app/blog/ui-ux/figma-auto-layout-shortcut/page";
 
 const uiuxRoutes = (
   <>
@@ -49,6 +50,11 @@ const uiuxRoutes = (
     <Route
       path="/blog/ui-ux/saas-dashboard-design-guide"
       element={<SaasDashboardDesignGuidePage />}
+    />
+
+    <Route
+      path="/blog/ui-ux/figma-auto-layout-shortcut"
+      element={<FigmaAutoLayoutShortcutPage />}
     />
   </>
 );

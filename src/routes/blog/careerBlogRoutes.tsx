@@ -9,6 +9,9 @@ import AtsResumeFormatForRemoteFresherJobsPage from "../../app/blog/ats-resume-f
 import FrontendWebDeveloperInterviewQuestionsFreshersPage from "../../app/blog/frontend-web-developer-interview-questions-freshers/page";
 import RemoteInternshipsIndiaHowToGetShortlistedPage from "../../app/blog/remote-internships-india-how-to-get-shortlisted/page";
 import HighDemandRemoteSkills30DaysPage from "../../app/blog/high-demand-remote-skills-30-days/page";
+import OfficeEnglishPhrasesPage from "../../app/blog/office-english-phrases-that-sound-professional/page";
+import HowToAnswerWhyShouldWeHireYouPage from "../../app/blog/how-to-answer-why-should-we-hire-you/page";
+import TellMeAboutYourselfItInterviewPage from "../../app/blog/tell-me-about-yourself-it-interview/page";
 
 const careerBlogRoutes = (
   <>
@@ -55,6 +58,21 @@ const careerBlogRoutes = (
     <Route
       path="/blog/high-demand-remote-skills-30-days"
       element={<HighDemandRemoteSkills30DaysPage />}
+    />
+
+    <Route
+      path="/blog/office-english-phrases-that-sound-professional"
+      element={<OfficeEnglishPhrasesPage />}
+    />
+
+    <Route
+      path="/blog/how-to-answer-why-should-we-hire-you"
+      element={<HowToAnswerWhyShouldWeHireYouPage />}
+    />
+
+    <Route
+      path="/blog/tell-me-about-yourself-it-interview"
+      element={<TellMeAboutYourselfItInterviewPage />}
     />
   </>
 );
