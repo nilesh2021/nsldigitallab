@@ -350,6 +350,59 @@ export const blogInternalLinks: Record<string, BlogLinkSet> = {
   },
 },
 
+  // —— YouTube SEO cluster (AI, English, interview, Figma) ——
+  "free-ai-tools-for-students-2027": {
+    related: [
+      { href: "/blog/ai-tools/best-ai-tools-for-college-students", label: "Best AI tools for college students" },
+      { href: "/blog/ai-tools/how-to-use-chatgpt", label: "How to use ChatGPT" },
+      { href: "/blog/office-english-phrases-that-sound-professional", label: "Office English phrases that sound professional" },
+      { href: "/resources/free-chatgpt-prompts-job-seekers-2026", label: "Free ChatGPT prompts for job seekers" },
+      { href: "/resources", label: "Free resources library" },
+    ],
+    learn: { href: "/resources/chatgpt-prompt-pack", label: "ChatGPT prompt pack" },
+  },
+  "office-english-phrases-that-sound-professional": {
+    related: [
+      { href: "/blog/tell-me-about-yourself-it-interview", label: "Tell me about yourself in an IT interview" },
+      { href: "/blog/how-to-answer-why-should-we-hire-you", label: "How to answer why should we hire you" },
+      { href: "/resources/spoken-english-practice-sheet", label: "Spoken English practice sheet" },
+      { href: "/resources/500-tongue-twisters-english-pronunciation", label: "500 tongue twisters for pronunciation" },
+      { href: "/resources", label: "Free resources library" },
+    ],
+    learn: { href: "/resources/career/best-english-speaking-courses", label: "English speaking resources for job seekers" },
+  },
+  "how-to-answer-why-should-we-hire-you": {
+    related: [
+      { href: "/blog/tell-me-about-yourself-it-interview", label: "Tell me about yourself in an IT interview" },
+      { href: "/blog/office-english-phrases-that-sound-professional", label: "Office English phrases that sound professional" },
+      { href: "/blog/frontend-web-developer-interview-questions-freshers", label: "Frontend interview questions for freshers" },
+      { href: "/blog/ats-resume-format-for-remote-fresher-jobs", label: "ATS resume format for remote fresher jobs" },
+      { href: "/resources/career", label: "Career resources hub" },
+    ],
+    learn: { href: "/resources/career/free-ats-resume-checklist", label: "Free ATS resume checklist" },
+  },
+  "tell-me-about-yourself-it-interview": {
+    related: [
+      { href: "/blog/how-to-answer-why-should-we-hire-you", label: "How to answer why should we hire you" },
+      { href: "/blog/office-english-phrases-that-sound-professional", label: "Office English phrases that sound professional" },
+      { href: "/blog/frontend-web-developer-interview-questions-freshers", label: "Frontend interview questions for freshers" },
+      { href: "/blog/ui-ux/how-to-become-a-ui-ux-designer", label: "How to become a UI/UX designer" },
+      { href: "/resources/spoken-english-practice-sheet", label: "Spoken English practice sheet" },
+    ],
+    learn: { href: "/resources/career", label: "Free career resources" },
+  },
+  "figma-auto-layout-shortcut": {
+    related: [
+      { href: "/blog/ui-ux/how-to-become-a-ui-ux-designer", label: "How to become a UI/UX designer" },
+      { href: "/blog/ui-ux/ui-ux-design-principles", label: "UI/UX design principles" },
+      { href: "/blog/ui-ux/ui-ux-design-process-explained", label: "UI/UX design process" },
+      { href: "/resources/figma-auto-layout-cheat-sheet", label: "Figma Auto Layout cheat sheet" },
+      { href: "/resources/figma-shortcuts-cheat-sheet", label: "Figma shortcuts cheat sheet" },
+    ],
+    service: { href: "/services/ui-ux-design", label: "UI/UX design services" },
+    learn: { href: "/learn/ui-ux-design", label: "Free UI/UX Design Foundations path" },
+  },
+
   "500-bootstrap-5-500-tailwind-html-templates": {
     related: [
       { href: "/free-website-templates", label: "Website templates bundle overview" },
