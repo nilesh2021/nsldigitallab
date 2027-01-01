@@ -51,5 +51,6 @@ module.exports = {
     "/careers/ui-ux-designer-remote-job",
     "/careers/thank-you",
     "/contact/thank-you",
+    "/yt",
   ],
 };

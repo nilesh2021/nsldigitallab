@@ -1,0 +1,407 @@
+/* Paid-traffic YouTube landing page. Scoped so other routes stay unchanged. */
+body:has(.yt-landing) {
+  background:
+    radial-gradient(600px 300px at 90% -5%, rgba(36, 194, 242, 0.16), transparent 70%),
+    radial-gradient(500px 300px at 0% 30%, rgba(221, 42, 123, 0.1), transparent 70%),
+    #060b14;
+  color: #f5f7fb;
+  font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.yt-landing {
+  --yt-bg: #060b14;
+  --yt-card: #0c1424;
+  --yt-line: rgba(255, 255, 255, 0.1);
+  --yt-text: #f5f7fb;
+  --yt-muted: #a0aec4;
+  --yt-cyan: #24c2f2;
+  --yt-red: #dc2626;
+  --yt-red-hover: #b91c1c;
+  min-height: 100vh;
+  color: var(--yt-text);
+  font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.yt-landing a {
+  color: inherit;
+}
+
+.yt-landing .wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.yt-landing header.top {
+  padding: 16px 0 4px;
+}
+
+.yt-landing .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.yt-landing .brand .mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--yt-cyan);
+  color: var(--yt-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.yt-landing .brand .name {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.yt-landing main {
+  padding-bottom: 28px;
+}
+
+.yt-landing .hero {
+  padding: 22px 0 6px;
+}
+
+.yt-landing .eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yt-cyan);
+  border: 1px solid rgba(36, 194, 242, 0.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 14px;
+}
+
+.yt-landing h1 {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: clamp(30px, 8.2vw, 46px);
+  line-height: 1.12;
+  margin: 0 0 12px;
+}
+
+.yt-landing h1 .accent {
+  color: var(--yt-cyan);
+}
+
+.yt-landing .lead {
+  font-size: 17px;
+  color: #cbd5e1;
+  margin: 0 0 18px;
+}
+
+.yt-landing .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--yt-red);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.28);
+}
+
+.yt-landing .btn:hover,
+.yt-landing .btn:focus-visible {
+  background: var(--yt-red-hover);
+}
+
+.yt-landing .btn:focus-visible,
+.yt-landing .secondary:focus-visible,
+.yt-landing .lite:focus-visible {
+  outline: 3px solid var(--yt-cyan);
+  outline-offset: 3px;
+}
+
+.yt-landing .btn svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.yt-landing .hint {
+  text-align: center;
+  font-size: 13px;
+  color: var(--yt-muted);
+  margin: 8px 0 0;
+}
+
+.yt-landing .benefits {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 6px;
+  display: grid;
+  gap: 10px;
+}
+
+.yt-landing .benefits li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(12, 20, 36, 0.85);
+  border: 1px solid var(--yt-line);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.yt-landing .benefits .ic {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(36, 194, 242, 0.14);
+  color: var(--yt-cyan);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.yt-landing .benefits strong {
+  display: block;
+  font-size: 16px;
+}
+
+.yt-landing .benefits span.d {
+  display: block;
+  font-size: 14px;
+  color: var(--yt-muted);
+}
+
+.yt-landing section.watch {
+  margin-top: 26px;
+}
+
+.yt-landing h2 {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.yt-landing .lite {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--yt-line);
+  background: #0a101c;
+  cursor: pointer;
+  padding: 0;
+}
+
+.yt-landing .lite img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-landing .lite .fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  background: linear-gradient(135deg, #0c1424, #14213d);
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.yt-landing .lite .play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 68px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(220, 38, 38, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yt-landing .lite .play::after {
+  content: "";
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 3px;
+}
+
+.yt-landing .video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--yt-line);
+  background: #000;
+}
+
+.yt-landing .video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-landing .video-note {
+  font-size: 13px;
+  color: var(--yt-muted);
+  margin: 8px 2px 0;
+}
+
+.yt-landing .shorts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.yt-landing .shorts a {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--yt-line);
+  background: #0a101c;
+  text-decoration: none;
+}
+
+.yt-landing .shorts img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-landing .shorts span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 8px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.yt-landing .cta2 {
+  margin-top: 26px;
+}
+
+.yt-landing .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(36, 194, 242, 0.45);
+  color: var(--yt-cyan);
+  background: rgba(36, 194, 242, 0.06);
+}
+
+.yt-landing footer {
+  border-top: 1px solid var(--yt-line);
+  padding: 18px 0 26px;
+  font-size: 13px;
+  color: var(--yt-muted);
+}
+
+.yt-landing footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.yt-landing footer a {
+  color: #cbd5e1;
+}
+
+.yt-landing .sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(6, 11, 20, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--yt-line);
+  transform: translateY(110%);
+  transition: transform 0.2s ease;
+  z-index: 20;
+}
+
+.yt-landing .sticky.show {
+  transform: translateY(0);
+}
+
+.yt-landing .sticky .btn {
+  min-height: 50px;
+  font-size: 17px;
+}
+
+@media (min-width: 640px) {
+  .yt-landing .btn {
+    width: auto;
+    min-width: 300px;
+    display: inline-flex;
+  }
+
+  .yt-landing .hint {
+    text-align: left;
+  }
+
+  .yt-landing .secondary {
+    width: auto;
+    padding: 0 24px;
+  }
+
+  .yt-landing .sticky {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yt-landing .sticky {
+    transition: none;
+  }
+}
