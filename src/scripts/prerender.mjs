@@ -4,8 +4,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { getPublicRoutes } = require("./public-routes.cjs");
-const PRERENDER_ROUTES = getPublicRoutes();
+const { getPrerenderRoutes } = require("./public-routes.cjs");
+const PRERENDER_ROUTES = getPrerenderRoutes();
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const distDir = path.join(root, "dist");

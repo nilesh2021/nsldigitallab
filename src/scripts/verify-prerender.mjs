@@ -4,9 +4,9 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { getPublicRoutes } = require("./public-routes.cjs");
+const { getPrerenderRoutes } = require("./public-routes.cjs");
 
-const PRERENDER_ROUTES = getPublicRoutes();
+const PRERENDER_ROUTES = getPrerenderRoutes();
 
 /** All open `/careers/*` job detail slugs must emit exactly one JobPosting in prerender HTML. */
 const JOB_POSTING_SLUGS = new Set([

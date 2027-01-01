@@ -1,10 +1,10 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 
 import App from "./app";
 import RouteScrollToTop from "./app/components/RouteScrollToTop";
 import ScrollToTop from "./app/components/ScrollToTop";
 import LinkedInFollowCta from "./app/components/LinkedInFollowCta";
-
+import YoutubeLandingPage from "./app/yt/page";
 import BlogPage from "./app/blog/page";
 import ClaudeLandingPage from "./app/landing/ai-tools/claudeLandingpage/page";
 import FreeWebsiteTemplatesPage from "./app/landing/website-templates/page";
@@ -22,12 +22,19 @@ import internshipRoutes from "./routes/internshipRoutes";
 import policyRoutes from "./routes/policyRoutes";
 import blogRoutes from "./routes/blog";
 
+function isYtLandingPath(pathname: string) {
+  return pathname === "/yt" || pathname === "/yt/";
+}
+
 export default function AppRoutes() {
+  const { pathname } = useLocation();
+  const hideSiteChrome = isYtLandingPath(pathname);
+
   return (
     <>
       <RouteScrollToTop />
-      <ScrollToTop />
-      <LinkedInFollowCta />
+      {hideSiteChrome ? null : <ScrollToTop />}
+      {hideSiteChrome ? null : <LinkedInFollowCta />}
 
       <Routes>
         {resourceRoutes}
@@ -40,6 +47,8 @@ export default function AppRoutes() {
         {blogRoutes}
 
         <Route path="/" element={<App />} />
+        <Route path="/yt" element={<YoutubeLandingPage />} />
+        <Route path="/yt/" element={<YoutubeLandingPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/claude-ai" element={<ClaudeLandingPage />} />
         <Route
