@@ -25,7 +25,7 @@ async function submitDirectForDev(payload: JobAlertsPayload): Promise<LeadSubscr
     method: "POST",
     mode: "no-cors",
     body: JSON.stringify({
-      type: "job_alerts",
+      type: "newsletter",
       lead_type: "job_alerts",
       marketing_opt_in: payload.marketing_opt_in !== false,
       created_at: new Date().toISOString(),

@@ -131,6 +131,38 @@ test("missing Brevo env is skipped and Apps Script can still confirm", async () 
   assert.deepEqual(await res.json(), { status: "confirmed", id: "lead-9" });
 });
 
+test("Brevo IP rejection still succeeds when Apps Script stores the lead as newsletter", async () => {
+  const scriptTypes = [];
+  globalThis.fetch = async (url, init = {}) => {
+    if (String(url).includes("api.brevo.com")) {
+      return new Response(
+        JSON.stringify({
+          message: "We have detected you are using an unrecognised IP address",
+          code: "unauthorized",
+        }),
+        { status: 401 },
+      );
+    }
+    const payload = JSON.parse(init.body);
+    scriptTypes.push(payload.type);
+    if (payload.type === "job_alerts") {
+      return new Response(JSON.stringify({ ok: false, error: "Unknown request type" }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ ok: true, id: "sheet-1" }), { status: 200 });
+  };
+
+  const res = await api.POST(
+    new Request("http://x/api/lead-subscribe", {
+      method: "POST",
+      body: JSON.stringify(validBody),
+    }),
+  );
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { status: "confirmed", id: "sheet-1" });
+  assert.deepEqual(scriptTypes, ["job_alerts", "newsletter"]);
+});
+
 test("signup fails only when Brevo and Apps Script both do not accept the lead", async () => {
   globalThis.fetch = async (url) => {
     if (String(url).includes("api.brevo.com")) {

@@ -130,23 +130,50 @@ export async function POST(request: Request): Promise<Response> {
   });
 }
 
+function isUnknownRequestType(result: LeadResult, scriptText: string): boolean {
+  return (
+    result.status === "rejected" &&
+    (/Unknown request type/i.test(scriptText) ||
+      ("error" in result && /Unknown request type/i.test(result.error ?? "")))
+  );
+}
+
+async function postLeadToAppsScript(
+  scriptUrl: string,
+  payload: Record<string, unknown>,
+): Promise<{ result: LeadResult; scriptText: string }> {
+  const res = await fetch(scriptUrl, {
+    method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+  });
+  const scriptText = await res.text();
+  let result: LeadResult = interpretScriptResponse(res.status, scriptText);
+
+  // Legacy script success without id — treat as unconfirmed but still stored.
+  if (result.status === "unconfirmed" && scriptText.includes('"success":true')) {
+    result = { status: "unconfirmed" };
+  }
+
+  return { result, scriptText };
+}
+
 async function logLeadToAppsScript(
   scriptUrl: string,
   payload: Record<string, unknown>,
 ): Promise<LeadResult> {
   try {
-    const res = await fetch(scriptUrl, {
-      method: "POST",
-      redirect: "follow",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload),
-    });
-    const scriptText = await res.text();
-    let result: LeadResult = interpretScriptResponse(res.status, scriptText);
+    let { result, scriptText } = await postLeadToAppsScript(scriptUrl, payload);
 
-    // Legacy script success without id — treat as unconfirmed but still stored.
-    if (result.status === "unconfirmed" && scriptText.includes('"success":true')) {
-      result = { status: "unconfirmed" };
+    // Live Apps Script currently accepts newsletter, not job_alerts.
+    if (isUnknownRequestType(result, scriptText)) {
+      ({ result, scriptText } = await postLeadToAppsScript(scriptUrl, {
+        ...payload,
+        type: "newsletter",
+        interest: payload.role_tag,
+        source: payload.source_page,
+      }));
     }
 
     if (result.status === "rejected" || result.status === "failed") {

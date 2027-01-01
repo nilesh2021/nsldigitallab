@@ -55,9 +55,19 @@ function doPost(e) {
       data.type === "newsletter" ||
       data.type === "resource_download"
     ) {
-      const sheet = spreadsheet.getSheetByName("Newsletter");
+      var sheet = spreadsheet.getSheetByName("Newsletter");
       if (!sheet) {
-        throw new Error('Sheet tab "Newsletter" was not found.');
+        sheet = spreadsheet.insertSheet("Newsletter");
+        sheet.appendRow([
+          "lead_type",
+          "email",
+          "role_tag",
+          "source_page",
+          "name",
+          "marketing_opt_in",
+          "created_at",
+          "received_at",
+        ]);
       }
 
       var leadId = Utilities.getUuid();
