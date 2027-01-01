@@ -58,6 +58,8 @@ module.exports = {
     "/resources/career/best-career-courses",
     "/resources/career/best-job-search-tools",
     "/resources/ui-ux-interview-questions",
+    "/resources/website-launch-checklist",
+    "/resources/chatgpt-prompt-pack",
     "/resources/figma-website-wireframe-kit",
     "/resources/ui-ux-designer-resume-template",
     "/resources/ux-case-study-template",
