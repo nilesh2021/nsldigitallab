@@ -205,7 +205,7 @@ function YoutubeSubscribeCard({ leadType }: { leadType: string | null }) {
         </Link>
       </p>
       <p className="mt-3 text-xs text-slate-500" aria-live="polite">
-        Maybe later clicks: {maybeLaterClicks}
+        Maybe later: {maybeLaterClicks}
       </p>
     </div>
   );
